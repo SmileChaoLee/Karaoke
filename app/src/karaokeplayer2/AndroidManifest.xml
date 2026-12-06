@@ -21,7 +21,7 @@
 
     <application
         tools:replace="android:icon"
-        android:name="com.smile.karaokeplayer.SmileKaraokeApp"
+        android:name="com.smile.karaokeplayer2.SmileKaraoke2App"
         android:allowBackup="true"
         android:icon="@drawable/karaoke_app_icon"
         android:banner="@drawable/karaoke_app_tv_icon"
