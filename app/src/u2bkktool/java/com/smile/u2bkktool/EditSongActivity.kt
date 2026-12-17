@@ -198,8 +198,10 @@ private fun EditSongScreen(
         val trimmedValue = value.trim()
         when {
             trimmedValue.isBlank() -> "${labels[index]} cannot be empty"
+            /*
             index == songNoIndex && !trimmedValue.matches(Regex("[0-9]{6}")) ->
                 "Song No. must contain 6 digits"
+            */
             index == langIndex && languages.isNotEmpty() && languages.none { it.langNa.equals(trimmedValue, ignoreCase = true) } ->
                 "Language does not exist"
             index == numOfWordIndex && (sNumWord == null || sNumWord !in 1..25) ->
@@ -257,11 +259,20 @@ private fun EditSongScreen(
                         modifier = Modifier.fillMaxWidth().then(padding)
                     )
                 } else {
+                    if (index == songNoIndex) {
+                        Text(
+                            text = "Song No. cannot be changed",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = padding
+                        )
+                    }
                     OutlinedTextField(
+                        readOnly = index == songNoIndex,
                         value = values[index],
                         onValueChange = { newValue ->
                             val inputValue = when (index) {
-                                songNoIndex -> newValue.filter { it in '0'..'9' }.take(6)
+                                /* songNoIndex -> newValue.filter { it in '0'..'9' }.take(6) */
                                 numPwIndex -> newValue.uppercase(Locale.ROOT).filter { it in 'A'..'Z' }.take(1)
                                 chorIndex, vodYnIndex -> newValue.uppercase(Locale.ROOT)
                                     .filter { it == 'Y' || it == 'N' }
