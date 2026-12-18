@@ -9,6 +9,7 @@ import android.widget.Button
 import com.smile.karaoke.R
 import com.smile.karaoke.utilities.LogUtil
 import com.smile.smilelibraries.utilities.ScreenUtil
+import com.smile.u2bkaraoke.fragments.SingerListFragment
 import com.smile.u2bkaraoke.interfaces.U2bKkFunc
 import com.smile.u2bkaraoke.u2bkaok_constants.U2bKKConstants
 import com.smile.u2bkaraoke.utilities.U2bKaOkUtil
@@ -115,7 +116,8 @@ class U2bKaOkFragment: U2bKKBaseFragment() {
         }
         singerOrderButton?.setOnClickListener {
             mFragManager?.let { fm ->
-                val nFragment = SingerAreaListFragment()
+                // val nFragment = SingerAreaListFragment()
+                val nFragment = SingerListFragment()
                 U2bKaOkUtil.beginTransaction(fm, fragContainerId, nFragment)
             }
         }

@@ -1,7 +1,6 @@
 package com.smile.u2bkaraoke.fragments
 
 import android.annotation.SuppressLint
-import android.os.Build
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -22,7 +21,6 @@ import com.smile.smilelibraries.utilities.ScreenUtil
 import com.smile.u2bkaraoke.U2bKaraokeApp.Companion.appCompBuilder
 import com.smile.u2bkaraoke.u2bkaok_constants.U2bKKConstants
 import com.smile.u2bkaraoke.model.SingerList
-import com.smile.u2bkaraoke.model.SingerType
 import com.smile.u2bkaraoke.adapters.SingerListAdapter
 import com.smile.u2bkaraoke.interfaces.U2bKkFunc
 import com.smile.u2bkaraoke.retrofit.U2bKkRestApiSync
@@ -52,10 +50,8 @@ class SingerListFragment : U2bKKBaseFragment(), RecyclerItemListener {
     private var lastPageButton: Button? = null
     private var pageNoTextView: TextView? = null
     private lateinit var singerList: SingerList
-    private var singerType: SingerType? = null
-    private var activityTitle = ""
     private var pageNo = 1
-    private var pageSize = 10
+    private var pageSize = 13
     private var totalPages = 0
     private var mU2bKkFunc: U2bKkFunc? = null
 
@@ -65,14 +61,6 @@ class SingerListFragment : U2bKKBaseFragment(), RecyclerItemListener {
         activity?.let {
             if (it is U2bKkFunc) mU2bKkFunc = it
             LogUtil.d(TAG, "onCreate.u2bKkFunc = $mU2bKkFunc")
-        }
-        arguments?.let { args ->
-            singerType = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                args.getParcelable(U2bKKConstants.SingerTypeParcelable, SingerType::class.java)
-            } else args.getParcelable(U2bKKConstants.SingerTypeParcelable)
-            singerType?.let {sType ->
-                activityTitle = sType.areaNa
-            }
         }
     }
 
@@ -93,9 +81,6 @@ class SingerListFragment : U2bKKBaseFragment(), RecyclerItemListener {
         singerList = SingerList()
 
         view.apply {
-            val singerListMenuTextView = findViewById<TextView>(R.id.singerListMenuTextView)
-            ScreenUtil.resizeTextSize(singerListMenuTextView, textFontSize)
-            singerListMenuTextView.text = activityTitle
             filterString = ""
             searchEditText = findViewById(R.id.singerSearchEditText)
             searchEditText?.let { sEt ->
@@ -211,15 +196,7 @@ class SingerListFragment : U2bKKBaseFragment(), RecyclerItemListener {
             singerListEmptyTextView?.text = act.getString(R.string.loadingString)
             var tempList: SingerList? = null
             withContext(Dispatchers.IO) {
-                U2bKkRestApiSync.getApiSync().let { rApi ->
-                    val sType = singerType ?: SingerType()
-                    tempList = if (sType.areaNo == U2bKKConstants.ALL_SINGERS_AREA_NO) {
-                        rApi.getSingers(pageSize, pageNo, "SingNa", filterString)
-                    } else {
-                        rApi.getSingersBySingerType(sType, pageSize, pageNo, filterString)
-                    }
-                    singerType = sType
-                }
+                tempList = U2bKkRestApiSync.getApiSync().getSingers(pageSize, pageNo, "SingNa", filterString)
             }
             withContext(Dispatchers.Main) {
                 tempList?.let { sList ->

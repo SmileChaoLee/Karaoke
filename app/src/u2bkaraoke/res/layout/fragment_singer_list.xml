@@ -8,17 +8,6 @@
     android:layout_height="match_parent"
     android:background="@color/transparentDarkGray">
 
-    <TextView
-        android:id="@+id/singerListMenuTextView"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:textStyle="bold"
-        android:textColor="@color/darkOrange"
-        android:text="@string/singersListString"
-        android:gravity="center"
-        app:layout_constraintHeight_percent="0.1"
-        app:layout_constraintTop_toTopOf="parent">
-    </TextView>
     <EditText
         android:id="@+id/singerSearchEditText"
         android:layout_width="match_parent"
@@ -38,7 +27,7 @@
         android:gravity="center"
         tools:ignore="LabelFor"
         app:layout_constraintHeight_percent="0.1"
-        app:layout_constraintTop_toBottomOf="@id/singerListMenuTextView" >
+        app:layout_constraintTop_toTopOf="parent">
     </EditText>
     <FrameLayout
         android:id="@+id/singersListView_Layout"
@@ -46,7 +35,7 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:background="@color/yellow3"
-        app:layout_constraintHeight_percent="0.6"
+        app:layout_constraintHeight_percent="0.7"
         app:layout_constraintTop_toBottomOf="@id/singerSearchEditText" >
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/singerListRecyclerView"
