@@ -59,4 +59,7 @@
     <string name="selectStr">Pilih</string>
     <string name="search_singers">Cari penyanyi</string>
     <string name="search_songs">Cari lagu</string>
+    <string name="allString">Semua</string>
+    <string name="languageSemicolon">Lang:</string>
+    <string name="wordCountSemicolon">Nword:</string>
 </resources>

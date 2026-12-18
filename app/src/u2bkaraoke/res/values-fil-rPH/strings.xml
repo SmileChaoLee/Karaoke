@@ -59,4 +59,7 @@
     <string name="selectStr">Pumili</string>
     <string name="search_singers">Maghanap ng mga mang-aawit</string>
     <string name="search_songs">Maghanap ng mga kanta</string>
+    <string name="allString">Lahat</string>
+    <string name="languageSemicolon">Wika:</string>
+    <string name="wordCountSemicolon">Nword:</string>
 </resources>

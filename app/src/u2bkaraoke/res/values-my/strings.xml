@@ -59,4 +59,7 @@
     <string name="selectStr">ရွေးချယ်ရန်</string>
     <string name="search_singers">အဆိုတော်များ ရှာရန်</string>
     <string name="search_songs">သီချင်းများ ရှာရန်</string>
+    <string name="allString">အားလုံး</string>
+    <string name="languageSemicolon">Lang:</string>
+    <string name="wordCountSemicolon">Nword:</string>
 </resources>

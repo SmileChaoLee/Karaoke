@@ -59,4 +59,7 @@
     <string name="selectStr">चुनें</string>
     <string name="search_singers">गायक खोजें</string>
     <string name="search_songs">गाने खोजें</string>
+    <string name="allString">सभी</string>
+    <string name="languageSemicolon">Lang:</string>
+    <string name="wordCountSemicolon">Nword:</string>
 </resources>

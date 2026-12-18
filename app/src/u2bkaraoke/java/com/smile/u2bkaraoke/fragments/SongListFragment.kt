@@ -11,9 +11,12 @@ import android.text.TextWatcher
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.AdapterView
+import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageButton
+import android.widget.Spinner
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
@@ -66,6 +69,11 @@ open class SongListFragment : U2bKKBaseFragment(), RecyclerItemListener {
     private var unselectButton: ImageButton? = null
     private var playSelectedButton: ImageButton? = null
     private var addToFavoriteButton: ImageButton? = null
+    private var languageSpinner: Spinner? = null
+    private var wordCountSpinner: Spinner? = null
+    private var availableLanguages: List<Language> = emptyList()
+    private var selectedLanguageFilter: Language? = null
+    private var selectedWordCount = 0
     lateinit var songList: SongList
     private var singer: Singer? = null
     private var language: Language? = null
@@ -147,6 +155,12 @@ open class SongListFragment : U2bKKBaseFragment(), RecyclerItemListener {
             val songsListMenuTextView = findViewById<TextView>(R.id.songsListMenuTextView)
             ScreenUtil.resizeTextSize(songsListMenuTextView, textFontSize)
             songsListMenuTextView.text = activityTitle
+            languageSpinner = findViewById(R.id.songLanguageSpinner)
+            wordCountSpinner = findViewById(R.id.songWordCountSpinner)
+            languageSpinner?.isVisible = true
+            wordCountSpinner?.isVisible = true
+            setupLanguageSpinner()
+            setupWordCountSpinner()
 
             filterString = ""
             searchEditText = findViewById(R.id.songSearchEditText)
@@ -202,7 +216,97 @@ open class SongListFragment : U2bKKBaseFragment(), RecyclerItemListener {
             setLayoutManager(LinearLayoutManager(requireContext()))
         }
 
+        if (orderedFrom == U2bKKConstants.ALL_SONG_ORDERED) {
+            loadLanguageOptions()
+        }
         retrieveSongList()
+    }
+
+    private fun setupLanguageSpinner() {
+        val act = activity ?: return
+        languageSpinner?.adapter = ArrayAdapter(
+            act,
+            android.R.layout.simple_spinner_item,
+            listOf(getString(R.string.allString))
+        ).also { adapter ->
+            adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        }
+    }
+
+    private fun setupWordCountSpinner() {
+        val act = activity ?: return
+        val wordCounts = listOf(getString(R.string.allString)) + (1..10).map { it.toString() }
+        wordCountSpinner?.adapter = ArrayAdapter(
+            act,
+            android.R.layout.simple_spinner_item,
+            wordCounts
+        ).also { adapter ->
+            adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        }
+        wordCountSpinner?.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(
+                parent: AdapterView<*>?,
+                view: View?,
+                position: Int,
+                id: Long
+            ) {
+                val wordCount = position
+                if (selectedWordCount == wordCount) return
+                selectedWordCount = wordCount
+                pageNo = 1
+                retrieveSongList()
+            }
+
+            override fun onNothingSelected(parent: AdapterView<*>?) = Unit
+        }
+    }
+
+    private fun loadLanguageOptions() {
+        val act = activity ?: return
+        val restApi = U2bKkRestApiSync.getApiSync()
+        act.lifecycleScope.launch(Dispatchers.Main) {
+            val result = withContext(Dispatchers.IO) {
+                restApi.getAllLanguages()
+            }
+            if (!isAdded) return@launch
+            if (result == null) {
+                LogUtil.e(TAG, "loadLanguageOptions.failed")
+                ScreenUtil.showToast(
+                    act,
+                    getString(R.string.failedMessage),
+                    textFontSize,
+                    Toast.LENGTH_SHORT
+                )
+                return@launch
+            }
+            availableLanguages = result.languages
+            val languageNames = listOf(getString(R.string.allString)) +
+                    availableLanguages.map { it.langNa }
+            languageSpinner?.adapter = ArrayAdapter(
+                act,
+                android.R.layout.simple_spinner_item,
+                languageNames
+            ).also { adapter ->
+                adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+            }
+            languageSpinner?.onItemSelectedListener =
+                object : AdapterView.OnItemSelectedListener {
+                    override fun onItemSelected(
+                        parent: AdapterView<*>?,
+                        view: View?,
+                        position: Int,
+                        id: Long
+                    ) {
+                        val language = availableLanguages.getOrNull(position - 1)
+                        if (selectedLanguageFilter?.id == language?.id) return
+                        selectedLanguageFilter = language
+                        pageNo = 1
+                        retrieveSongList()
+                    }
+
+                    override fun onNothingSelected(parent: AdapterView<*>?) = Unit
+                }
+        }
     }
 
     private fun setFucusDirection() {
@@ -453,6 +557,8 @@ open class SongListFragment : U2bKKBaseFragment(), RecyclerItemListener {
         //
         // vFilter = filterString ?: ""
         LogUtil.d(TAG, "$logStr.vFilter = $vFilter")
+        val languageFilter = selectedLanguageFilter
+        val wordCountFilter = selectedWordCount
         act.lifecycleScope.launch(Dispatchers.Main) {
             searchCompleted = false
             mRecyclerView?.visibility = View.GONE
@@ -466,9 +572,34 @@ open class SongListFragment : U2bKKBaseFragment(), RecyclerItemListener {
                         LogUtil.d(TAG, "$logStr.ALL_SONG_ORDERED")
                         restApi.let { rApi ->
                             LogUtil.d(TAG, "retrieveSongList.ALL_SONG_ORDERED.vFilter = $vFilter")
-                            val song = objectPassed as? Song ?: Song()
-                            tempList = rApi.getSongsWithFilter(pageSize, pageNo, vFilter)
-                            objectPassed = song
+                            tempList = when {
+                                languageFilter != null && wordCountFilter > 0 ->
+                                    rApi.getSongsByLanguageNumOfWords(
+                                        languageFilter,
+                                        wordCountFilter,
+                                        pageSize,
+                                        pageNo,
+                                        vFilter
+                                    )
+                                languageFilter != null ->
+                                    rApi.getSongsByLanguage(
+                                        languageFilter,
+                                        pageSize,
+                                        pageNo,
+                                        vFilter
+                                    )
+                                wordCountFilter > 0 ->
+                                    rApi.getSongsWithFilter(
+                                        pageSize,
+                                        pageNo,
+                                        "$vFilter+NumWords+$wordCountFilter"
+                                    )
+                                else -> {
+                                    val song = objectPassed as? Song ?: Song()
+                                    objectPassed = song
+                                    rApi.getSongsWithFilter(pageSize, pageNo, vFilter)
+                                }
+                            }
                         }
                     }
                     U2bKKConstants.SingerOrdered -> {

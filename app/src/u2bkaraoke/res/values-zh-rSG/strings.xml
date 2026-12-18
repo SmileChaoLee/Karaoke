@@ -59,4 +59,7 @@
     <string name="selectStr">选歌</string>
     <string name="search_singers">搜索歌星</string>
     <string name="search_songs">搜索歌曲</string>
+    <string name="allString">全部</string>
+    <string name="languageSemicolon">语言：</string>
+    <string name="wordCountSemicolon">字数：</string>
 </resources>

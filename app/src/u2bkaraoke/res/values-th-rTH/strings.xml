@@ -59,4 +59,7 @@
     <string name="selectStr">เลือก</string>
     <string name="search_singers">ค้นหานักร้อง</string>
     <string name="search_songs">ค้นหาเพลง</string>
+    <string name="allString">ทั้งหมด</string>
+    <string name="languageSemicolon">Lang:</string>
+    <string name="wordCountSemicolon">Nword:</string>
 </resources>

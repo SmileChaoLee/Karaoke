@@ -59,4 +59,7 @@
     <string name="selectStr">Chọn</string>
     <string name="search_singers">Tìm ca sĩ</string>
     <string name="search_songs">Tìm bài hát</string>
+    <string name="allString">Tất cả</string>
+    <string name="languageSemicolon">Ngôn ngữ:</string>
+    <string name="wordCountSemicolon">Số từ:</string>
 </resources>

@@ -59,4 +59,7 @@
     <string name="selectStr">Seleccionar</string>
     <string name="search_singers">Buscar cantantes</string>
     <string name="search_songs">Buscar canciones</string>
+    <string name="allString">Todos</string>
+    <string name="languageSemicolon">Lang:</string>
+    <string name="wordCountSemicolon">Nword:</string>
 </resources>
