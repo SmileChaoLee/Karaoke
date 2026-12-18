@@ -157,8 +157,6 @@ open class SongListFragment : U2bKKBaseFragment(), RecyclerItemListener {
             songsListMenuTextView.text = activityTitle
             languageSpinner = findViewById(R.id.songLanguageSpinner)
             wordCountSpinner = findViewById(R.id.songWordCountSpinner)
-            languageSpinner?.isVisible = true
-            wordCountSpinner?.isVisible = true
             setupLanguageSpinner()
             setupWordCountSpinner()
 
