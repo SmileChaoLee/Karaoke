@@ -214,9 +214,7 @@ open class SongListFragment : U2bKKBaseFragment(), RecyclerItemListener {
             setLayoutManager(LinearLayoutManager(requireContext()))
         }
 
-        if (orderedFrom == U2bKKConstants.ALL_SONG_ORDERED) {
-            loadLanguageOptions()
-        }
+        loadLanguageOptions()
         retrieveSongList()
     }
 
@@ -547,7 +545,7 @@ open class SongListFragment : U2bKKBaseFragment(), RecyclerItemListener {
             if (funcIt.isU2bKkTool()) baseFilter = ""
         }
         */
-        val vFilter = if (filterString.isNullOrEmpty()) {
+        var vFilter = if (filterString.isNullOrEmpty()) {
             baseFilter
         } else {
             if (baseFilter.isEmpty()) filterString!! else "$filterString+$baseFilter"
@@ -557,6 +555,18 @@ open class SongListFragment : U2bKKBaseFragment(), RecyclerItemListener {
         LogUtil.d(TAG, "$logStr.vFilter = $vFilter")
         val languageFilter = selectedLanguageFilter
         val wordCountFilter = selectedWordCount
+        LogUtil.d(TAG, "retrieveSongList.languageFilter.id = ${languageFilter?.id}, wordCountFilter = $wordCountFilter")
+        vFilter = when {
+            languageFilter != null && wordCountFilter > 0 ->
+                "$vFilter+LangId+${languageFilter.id}+NumWords+$wordCountFilter"
+            languageFilter != null ->
+                "$vFilter+LangId+${languageFilter.id}"
+            wordCountFilter > 0 ->
+                "$vFilter+NumWords+$wordCountFilter"
+            else -> {
+                vFilter
+            }
+        }
         act.lifecycleScope.launch(Dispatchers.Main) {
             searchCompleted = false
             mRecyclerView?.visibility = View.GONE
@@ -570,34 +580,9 @@ open class SongListFragment : U2bKKBaseFragment(), RecyclerItemListener {
                         LogUtil.d(TAG, "$logStr.ALL_SONG_ORDERED")
                         restApi.let { rApi ->
                             LogUtil.d(TAG, "retrieveSongList.ALL_SONG_ORDERED.vFilter = $vFilter")
-                            tempList = when {
-                                languageFilter != null && wordCountFilter > 0 ->
-                                    rApi.getSongsByLanguageNumOfWords(
-                                        languageFilter,
-                                        wordCountFilter,
-                                        pageSize,
-                                        pageNo,
-                                        vFilter
-                                    )
-                                languageFilter != null ->
-                                    rApi.getSongsByLanguage(
-                                        languageFilter,
-                                        pageSize,
-                                        pageNo,
-                                        vFilter
-                                    )
-                                wordCountFilter > 0 ->
-                                    rApi.getSongsWithFilter(
-                                        pageSize,
-                                        pageNo,
-                                        "$vFilter+NumWords+$wordCountFilter"
-                                    )
-                                else -> {
-                                    val song = objectPassed as? Song ?: Song()
-                                    objectPassed = song
-                                    rApi.getSongsWithFilter(pageSize, pageNo, vFilter)
-                                }
-                            }
+                            val song = objectPassed as? Song ?: Song()
+                            tempList = rApi.getSongsWithFilter(pageSize, pageNo, vFilter)
+                            objectPassed = song
                         }
                     }
                     U2bKKConstants.SingerOrdered -> {
