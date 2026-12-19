@@ -6,10 +6,10 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
+import androidx.core.view.isVisible
 import com.smile.karaoke.R
 import com.smile.karaoke.utilities.LogUtil
 import com.smile.smilelibraries.utilities.ScreenUtil
-import com.smile.u2bkaraoke.fragments.SingerListFragment
 import com.smile.u2bkaraoke.interfaces.U2bKkFunc
 import com.smile.u2bkaraoke.u2bkaok_constants.U2bKKConstants
 import com.smile.u2bkaraoke.utilities.U2bKaOkUtil
@@ -24,7 +24,7 @@ class U2bKaOkFragment: U2bKKBaseFragment() {
     var singerOrderButton: Button? = null
     var newSongOrderButton: Button? = null
     var hotSongOrderButton: Button? = null
-    var languageOrderButton: Button? = null
+    var personalizedButton: Button? = null
     private var mU2bKkFunc: U2bKkFunc? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -66,13 +66,14 @@ class U2bKaOkFragment: U2bKKBaseFragment() {
             ScreenUtil.resizeTextSize(newSongOrderButton, textFontSize)
             hotSongOrderButton = findViewById(R.id.hotSongOrderButton)
             ScreenUtil.resizeTextSize(hotSongOrderButton, textFontSize)
-            languageOrderButton = findViewById(R.id.languageOrderButton)
-            ScreenUtil.resizeTextSize(languageOrderButton, textFontSize)
+            personalizedButton = findViewById(R.id.personalizedButton)
+            ScreenUtil.resizeTextSize(personalizedButton, textFontSize)
+            personalizedButton?.isVisible = false    // not used for now
         }
 
         super.onViewCreated(view, savedInstanceState)
-        exitImageButton?.nextFocusUpId = R.id.languageOrderButton
-        showVideoButton?.nextFocusUpId = R.id.languageOrderButton
+        exitImageButton?.nextFocusUpId = R.id.personalizedButton
+        showVideoButton?.nextFocusUpId = R.id.personalizedButton
         allSongOrderButton?.nextFocusUpId = selectTab?.view?.id ?: R.id.allSongOrderButton
         selectTab?.view?.nextFocusDownId = R.id.singerOrderButton
         favoriteTab?.view?.nextFocusDownId = R.id.singerOrderButton
@@ -103,6 +104,7 @@ class U2bKaOkFragment: U2bKKBaseFragment() {
 
     override fun setClickListeners() {
         super.setClickListeners()
+        val act = activity ?: return
         val kkFunc = mU2bKkFunc ?: return
         allSongOrderButton?.setOnClickListener {
             mFragManager?.let { fm ->
@@ -123,9 +125,11 @@ class U2bKaOkFragment: U2bKKBaseFragment() {
         }
         newSongOrderButton?.setOnClickListener {
             mFragManager?.let { fm ->
-                val nFragment = LangListFragment().apply {
+                val nFragment = kkFunc.getSongListFragment().apply {
                     arguments = Bundle().apply {
                         putInt(U2bKKConstants.OrderedFrom, U2bKKConstants.NewSongOrdered)
+                        val listTitle = act.getString(R.string.newString)
+                        putString(U2bKKConstants.SongListTitle, listTitle)
                     }
                 }
                 U2bKaOkUtil.beginTransaction(fm, fragContainerId, nFragment)
@@ -133,15 +137,17 @@ class U2bKaOkFragment: U2bKKBaseFragment() {
         }
         hotSongOrderButton?.setOnClickListener {
             mFragManager?.let { fm ->
-                val nFragment = LangListFragment().apply {
+                val nFragment = kkFunc.getSongListFragment().apply {
                     arguments = Bundle().apply {
                         putInt(U2bKKConstants.OrderedFrom, U2bKKConstants.HotSongOrdered)
+                        val listTitle = act.getString(R.string.newString)
+                        putString(U2bKKConstants.SongListTitle, listTitle)
                     }
                 }
                 U2bKaOkUtil.beginTransaction(fm, fragContainerId, nFragment)
             }
         }
-        languageOrderButton?.setOnClickListener {
+        personalizedButton?.setOnClickListener {
             mFragManager?.let { fm ->
                 val nFragment = LangListFragment()
                 U2bKaOkUtil.beginTransaction(fm, fragContainerId, nFragment)

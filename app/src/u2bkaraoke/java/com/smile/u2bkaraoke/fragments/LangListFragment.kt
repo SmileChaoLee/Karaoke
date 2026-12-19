@@ -165,7 +165,7 @@ class LangListFragment : U2bKKBaseFragment(), RecyclerItemListener {
                     LogUtil.d(TAG, "onItemClick.NewSongOrdered")
                     val nFragment = kkFunc.getSongListFragment().apply {
                         arguments = Bundle().apply {
-                            putInt(U2bKKConstants.OrderedFrom, U2bKKConstants.NewSongLanguageOrdered)
+                            putInt(U2bKKConstants.OrderedFrom, U2bKKConstants.NewSongOrdered)
                             val listTitle = languageTitle + " " + act.getString(R.string.newString)
                             putString(U2bKKConstants.SongListTitle, listTitle)
                             putParcelable(U2bKKConstants.LanguageParcelable, language)
@@ -177,7 +177,7 @@ class LangListFragment : U2bKKBaseFragment(), RecyclerItemListener {
                     LogUtil.d(TAG, "onItemClick.HotSongOrdered")
                     val nFragment = kkFunc.getSongListFragment().apply {
                         arguments = Bundle().apply {
-                            putInt(U2bKKConstants.OrderedFrom, U2bKKConstants.HotSongLanguageOrdered)
+                            putInt(U2bKKConstants.OrderedFrom, U2bKKConstants.HotSongOrdered)
                             val listTitle = languageTitle + " " + act.getString(R.string.hotString)
                             putString(U2bKKConstants.SongListTitle, listTitle)
                             putParcelable(U2bKKConstants.LanguageParcelable, language)

@@ -449,6 +449,42 @@ class U2bKkRestApiSync private constructor() {
         return removeNullFromSinger(result)
     }
 
+    fun getNewSongsWithFilter(pageSize: Int, pageNo: Int,
+                              filter: String): SongList? {
+        val logStr = "getNewSongsWithFilter"
+        LogUtil.d(TAG, "$logStr.filter = $filter")
+        var result:SongList? = null
+        try {
+            // no order by, Only the date that the song came by descending order
+            val response = apiInterface.getNewSongsWithFilter(pageSize, pageNo, filter).execute()
+            LogUtil.d(TAG, "$logStr.Successful = ${response.isSuccessful}")
+            val code = response.code()
+            LogUtil.d(TAG, "$logStr.response.code() = $code")
+            if (code == HTTP_OK) result = response.body()
+        } catch (ex: Exception) {
+            LogUtil.e(TAG, "$logStr.Exception", ex)
+        }
+        return removeNullFromSong(result)
+    }
+
+    fun getHotSongsWithFilter(pageSize: Int, pageNo: Int,
+                              filter: String): SongList? {
+        val logStr = "getHotSongsWithFilter"
+        LogUtil.d(TAG, "$logStr.filter = $filter")
+        var result:SongList? = null
+        try {
+            // no order by, Only the number that the song is ordered by descending order
+            val response = apiInterface.getHotSongsWithFilter(pageSize, pageNo, filter).execute()
+            LogUtil.d(TAG, "$logStr.Successful = ${response.isSuccessful}")
+            val code = response.code()
+            LogUtil.d(TAG, "$logStr.response.code() = $code")
+            if (code == HTTP_OK) result = response.body()
+        } catch (ex: Exception) {
+            LogUtil.e(TAG, "$logStr.Exception", ex)
+        }
+        return removeNullFromSong(result)
+    }
+
     fun updateOneSong(id: Int, song: Song): Int? {
         val logStr = "updateOneSong"
         var result: Int? = -1

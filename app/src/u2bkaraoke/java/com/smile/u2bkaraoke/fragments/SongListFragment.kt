@@ -75,8 +75,6 @@ open class SongListFragment : U2bKKBaseFragment(), RecyclerItemListener {
     private var selectedLanguageFilter: Language? = null
     private var selectedWordCount = 0
     lateinit var songList: SongList
-    private var singer: Singer? = null
-    private var language: Language? = null
     private var objectPassed: Any? = null
     private var orderedFrom = 0
     private var activityTitle = ""
@@ -101,31 +99,15 @@ open class SongListFragment : U2bKKBaseFragment(), RecyclerItemListener {
 
         orderedFrom = 0 // default value
         numOfWords = 0
+        objectPassed = null
         arguments?.let { args ->
             orderedFrom = args.getInt(U2bKKConstants.OrderedFrom, 0)
             activityTitle = args.getString(U2bKKConstants.SongListTitle, "").trim()
             when (orderedFrom) {
                 U2bKKConstants.SingerOrdered -> {
-                    singer = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    objectPassed = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                         args.getParcelable(U2bKKConstants.SingerParcelable, Singer::class.java)
                     } else args.getParcelable(U2bKKConstants.SingerParcelable)
-                    objectPassed = singer
-                }
-                // Constants.NewSongOrdered -> objectPassed = language
-                U2bKKConstants.NewSongLanguageOrdered, U2bKKConstants.HotSongLanguageOrdered -> {
-                    language = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                        args.getParcelable(U2bKKConstants.LanguageParcelable, Language::class.java)
-                    } else args.getParcelable(U2bKKConstants.LanguageParcelable)
-                    objectPassed = language
-                    LogUtil.d(TAG, "onCreate.NewSongLanguageOrdered.language = $language")
-                }
-                // Constants.HotSongOrdered -> objectPassed = null
-                U2bKKConstants.LanguageOrdered, U2bKKConstants.LanguageWordsOrdered -> {
-                    language = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                        args.getParcelable(U2bKKConstants.LanguageParcelable, Language::class.java)
-                    } else args.getParcelable(U2bKKConstants.LanguageParcelable)
-                    objectPassed = language
-                    numOfWords = args.getInt(U2bKKConstants.NumOfWords)
                 }
             }
         }
@@ -246,9 +228,8 @@ open class SongListFragment : U2bKKBaseFragment(), RecyclerItemListener {
                 position: Int,
                 id: Long
             ) {
-                val wordCount = position
-                if (selectedWordCount == wordCount) return
-                selectedWordCount = wordCount
+                if (selectedWordCount == position) return
+                selectedWordCount = position
                 pageNo = 1
                 retrieveSongList()
             }
@@ -580,9 +561,7 @@ open class SongListFragment : U2bKKBaseFragment(), RecyclerItemListener {
                         LogUtil.d(TAG, "$logStr.ALL_SONG_ORDERED")
                         restApi.let { rApi ->
                             LogUtil.d(TAG, "retrieveSongList.ALL_SONG_ORDERED.vFilter = $vFilter")
-                            val song = objectPassed as? Song ?: Song()
                             tempList = rApi.getSongsWithFilter(pageSize, pageNo, vFilter)
-                            objectPassed = song
                         }
                     }
                     U2bKKConstants.SingerOrdered -> {
@@ -593,37 +572,16 @@ open class SongListFragment : U2bKKBaseFragment(), RecyclerItemListener {
                             objectPassed = singer
                         }
                     }
-                    U2bKKConstants.NewSongLanguageOrdered -> {
-                        LogUtil.d(TAG, "$logStr.NewSongLanguageOrdered")
+                    U2bKKConstants.NewSongOrdered -> {
+                        LogUtil.d(TAG, "$logStr.NewSongOrdered")
                         restApi.let { rApi ->
-                            val language = objectPassed as? Language ?: Language()
-                            tempList = rApi.getNewSongsByLanguage(language, pageSize, pageNo, vFilter)
-                            objectPassed = language
+                            tempList = rApi.getNewSongsWithFilter(pageSize, pageNo, vFilter)
                         }
                     }
-                    U2bKKConstants.HotSongLanguageOrdered -> {
-                        LogUtil.d(TAG, "$logStr.HotSongLanguageOrdered")
+                    U2bKKConstants.HotSongOrdered -> {
+                        LogUtil.d(TAG, "$logStr.HotSongOrdered")
                         restApi.let { rApi ->
-                            val language = objectPassed as? Language ?: Language()
-                            tempList = rApi.getHotSongsByLanguage(language, pageSize, pageNo, vFilter)
-                            objectPassed = language
-                        }
-                    }
-                    U2bKKConstants.LanguageOrdered -> {
-                        LogUtil.d(TAG, "$logStr.LanguageOrdered")
-                        restApi.let { rApi ->
-                            val language = objectPassed as? Language ?: Language()
-                            tempList = rApi.getSongsByLanguage(language, pageSize, pageNo, vFilter)
-                            objectPassed = language
-                        }
-                    }
-                    U2bKKConstants.LanguageWordsOrdered -> {
-                        LogUtil.d(TAG, "$logStr.LanguageWordsOrdered")
-                        restApi.let { rApi ->
-                            val language = objectPassed as? Language ?: Language()
-                            tempList = rApi.getSongsByLanguageNumOfWords(language, numOfWords, pageSize,
-                                pageNo, vFilter)
-                            objectPassed = language
+                            tempList = rApi.getHotSongsWithFilter(pageSize, pageNo, vFilter)
                         }
                     }
                 }   // end of when(), finished the retrieving song list from server

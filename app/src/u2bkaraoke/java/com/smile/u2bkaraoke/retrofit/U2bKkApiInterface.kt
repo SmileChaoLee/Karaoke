@@ -162,6 +162,22 @@ interface U2bKkApiInterface {
         @Path("filter") filter: String?
     ): Call<SongList>
 
+    // no order by, Only the date that the song came by descending order
+    @GET("api/Songs/NewSongs/{pageSize}/{pageNo}/{filter}")
+    fun getNewSongsWithFilter(
+        @Path("pageSize") pageSize: Int,
+        @Path("pageNo") pageNo: Int,
+        @Path("filter") filter: String?
+    ): Call<SongList>
+
+    // no order by, Only the number that the song is ordered by descending order
+    @GET("api/Songs/HotSongs/{pageSize}/{pageNo}/{filter}")
+    fun getHotSongsWithFilter(
+        @Path("pageSize") pageSize: Int,
+        @Path("pageNo") pageNo: Int,
+        @Path("filter") filter: String?
+    ): Call<SongList>
+
     @PUT("api/songs/{id}")
     fun updateOneSong(@Path("id") id: Int, @Body song: Song): Call<Int>
 }
