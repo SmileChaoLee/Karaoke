@@ -118,7 +118,6 @@ class U2bKaOkFragment: U2bKKBaseFragment() {
         }
         singerOrderButton?.setOnClickListener {
             mFragManager?.let { fm ->
-                // val nFragment = SingerAreaListFragment()
                 val nFragment = SingerListFragment()
                 U2bKaOkUtil.beginTransaction(fm, fragContainerId, nFragment)
             }
@@ -140,7 +139,7 @@ class U2bKaOkFragment: U2bKKBaseFragment() {
                 val nFragment = kkFunc.getSongListFragment().apply {
                     arguments = Bundle().apply {
                         putInt(U2bKKConstants.OrderedFrom, U2bKKConstants.HotSongOrdered)
-                        val listTitle = act.getString(R.string.newString)
+                        val listTitle = act.getString(R.string.hotString)
                         putString(U2bKKConstants.SongListTitle, listTitle)
                     }
                 }
@@ -149,8 +148,8 @@ class U2bKaOkFragment: U2bKKBaseFragment() {
         }
         personalizedButton?.setOnClickListener {
             mFragManager?.let { fm ->
-                val nFragment = LangListFragment()
-                U2bKaOkUtil.beginTransaction(fm, fragContainerId, nFragment)
+                // val nFragment = LangListFragment()
+                // U2bKaOkUtil.beginTransaction(fm, fragContainerId, nFragment)
             }
         }
         exitImageButton?.setOnClickListener {
