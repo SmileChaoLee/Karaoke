@@ -3,6 +3,7 @@ package com.smile.u2bkaraoke.fragments
 import android.annotation.SuppressLint
 import android.app.Activity.RESULT_CANCELED
 import android.content.Intent
+import android.content.res.Configuration
 import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
@@ -21,6 +22,7 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.isVisible
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.lifecycleScope
@@ -133,6 +135,8 @@ open class SongListFragment : U2bKKBaseFragment(), RecyclerItemListener {
         textFontSize = ScreenUtil.getPxTextFontSizeNeeded(activity)
         songList = SongList()
 
+        adjustLayoutPercentForOrientation(view)
+
         view.apply {
             val songsListMenuTextView = findViewById<TextView>(R.id.songsListMenuTextView)
             ScreenUtil.resizeTextSize(songsListMenuTextView, textFontSize)
@@ -200,6 +204,32 @@ open class SongListFragment : U2bKKBaseFragment(), RecyclerItemListener {
         retrieveSongList()
     }
 
+    private fun adjustLayoutPercentForOrientation(view: View) {
+        val isLandscape = resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+        val menuPercent = if (isLandscape) 0.10f else 0.06f
+        val filterPercent = if (isLandscape) 0.10f else 0.06f
+        val listPercent = if (isLandscape) 0.52f else 0.60f
+
+        view.findViewById<View>(R.id.songsListMenuTextView)?.let { v ->
+            (v.layoutParams as? ConstraintLayout.LayoutParams)?.let { params ->
+                params.matchConstraintPercentHeight = menuPercent
+                v.layoutParams = params
+            }
+        }
+        view.findViewById<View>(R.id.songListFilterHeader)?.let { v ->
+            (v.layoutParams as? ConstraintLayout.LayoutParams)?.let { params ->
+                params.matchConstraintPercentHeight = filterPercent
+                v.layoutParams = params
+            }
+        }
+        view.findViewById<View>(R.id.songsListView_Layout)?.let { v ->
+            (v.layoutParams as? ConstraintLayout.LayoutParams)?.let { params ->
+                params.matchConstraintPercentHeight = listPercent
+                v.layoutParams = params
+            }
+        }
+    }
+
     private fun setupLanguageSpinner() {
         val act = activity ?: return
         languageSpinner?.adapter = ArrayAdapter(
@@ -207,7 +237,7 @@ open class SongListFragment : U2bKKBaseFragment(), RecyclerItemListener {
             android.R.layout.simple_spinner_item,
             listOf(getString(R.string.allString))
         ).also { adapter ->
-            adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+            adapter.setDropDownViewResource(R.layout.spinner_dropdown_item_layout)
         }
     }
 
@@ -219,7 +249,7 @@ open class SongListFragment : U2bKKBaseFragment(), RecyclerItemListener {
             android.R.layout.simple_spinner_item,
             wordCounts
         ).also { adapter ->
-            adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+            adapter.setDropDownViewResource(R.layout.spinner_dropdown_item_layout)
         }
         wordCountSpinner?.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
             override fun onItemSelected(
@@ -264,7 +294,7 @@ open class SongListFragment : U2bKKBaseFragment(), RecyclerItemListener {
                 android.R.layout.simple_spinner_item,
                 languageNames
             ).also { adapter ->
-                adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+                adapter.setDropDownViewResource(R.layout.spinner_dropdown_item_layout)
             }
             languageSpinner?.onItemSelectedListener =
                 object : AdapterView.OnItemSelectedListener {
