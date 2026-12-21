@@ -3,19 +3,14 @@ package com.smile.u2bkaraoke.dagger.interfaces
 import android.app.Activity
 import androidx.fragment.app.Fragment
 import com.smile.karaoke.interfaces.RecyclerItemListener
-import com.smile.u2bkaraoke.retrofit.U2bKkRestApiAsync
 import com.smile.u2bkaraoke.retrofit.U2bKkRestApiSync
 import com.smile.u2bkaraoke.dagger.modules.ListAdapterModule
 import com.smile.u2bkaraoke.dagger.modules.PrimitiveModule
 import com.smile.u2bkaraoke.dagger.modules.RetrofitModule
-import com.smile.u2bkaraoke.fragments.LangListFragment
 import com.smile.u2bkaraoke.fragments.SingerListFragment
-import com.smile.u2bkaraoke.fragments.SingerAreaListFragment
 import com.smile.u2bkaraoke.fragments.SongListFragment
-import com.smile.u2bkaraoke.fragments.WordListFragment
 import com.smile.u2bkaraoke.model.Language
 import com.smile.u2bkaraoke.model.Singer
-import com.smile.u2bkaraoke.model.SingerArea
 import com.smile.u2bkaraoke.model.Song
 import dagger.BindsInstance
 import dagger.Component
@@ -27,13 +22,9 @@ import javax.inject.Singleton
     RetrofitModule::class,
     ListAdapterModule::class])
 interface U2bKaOkComponent {
-    fun inject(client: U2bKkRestApiAsync<Any>)
     fun inject(client: U2bKkRestApiSync)
-    fun inject(fragment : SingerAreaListFragment)
     fun inject(fragment : SingerListFragment)
-    fun inject(fragment : LangListFragment)
     fun inject(fragment : SongListFragment)
-    fun inject(fragment : WordListFragment)
     @Component.Builder
     interface  Builder {
         fun build() : U2bKaOkComponent
@@ -52,9 +43,6 @@ interface U2bKaOkComponent {
         @BindsInstance
         fun songArrayListModule(@Named("PrimitiveModule") list :
                             ArrayList<Song>?) : Builder
-        @BindsInstance
-        fun singerAreaArrayListModule(@Named("PrimitiveModule") list :
-                                ArrayList<SingerArea>?) : Builder
         @BindsInstance
         fun singerArrayListModule(@Named("PrimitiveModule") list :
                                       ArrayList<Singer>?) : Builder

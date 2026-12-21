@@ -6,11 +6,7 @@ import com.smile.u2bkaraoke.u2bkaok_constants.U2bKKConstants
 import com.smile.u2bkaraoke.model.Language
 import com.smile.u2bkaraoke.model.LanguageList
 import com.smile.u2bkaraoke.model.Singer
-import com.smile.u2bkaraoke.model.SingerArea
-import com.smile.u2bkaraoke.model.SingerAreaList
 import com.smile.u2bkaraoke.model.SingerList
-import com.smile.u2bkaraoke.model.SingerType
-import com.smile.u2bkaraoke.model.SingerTypeList
 import com.smile.u2bkaraoke.model.Song
 import com.smile.u2bkaraoke.model.SongList
 import retrofit2.Retrofit
@@ -77,41 +73,6 @@ class U2bKkRestApiSync private constructor() {
             LogUtil.e(TAG, "$logStr.Exception", ex)
         }
         return removeNullFromSinger(result)
-    }
-
-    fun getAllSingerAreas(): SingerAreaList? {
-        val logStr = "getAllSingerAreas"
-        LogUtil.d(TAG, logStr)
-        var result:SingerAreaList? = null
-        try {
-            // get Call from Retrofit Api
-            val response = apiInterface.getAllSingerAreas().execute()
-            LogUtil.d(TAG, "$logStr.Successful = ${response.isSuccessful}")
-            val code = response.code()
-            LogUtil.d(TAG, "$logStr.response.code() = $code")
-            if (code == HTTP_OK) result = response.body()
-        } catch (ex: Exception) {
-            LogUtil.e(TAG, "$logStr.Exception", ex)
-        }
-        return removeNullFromSingerArea(result)
-    }
-
-    fun getAllSingerTypes(): SingerTypeList? {
-        val logStr = "getAllSingerTypes"
-        LogUtil.d(TAG, logStr)
-        var result:SingerTypeList? = null
-        try {
-            // get Call from Retrofit Api
-            // val response: Response<SingerTypeList> = apiInterface.getAllSingerTypes().execute()
-            val response = apiInterface.getAllSingerTypes().execute()
-            LogUtil.d(TAG, "$logStr.Successful = ${response.isSuccessful}")
-            val code = response.code()
-            LogUtil.d(TAG, "$logStr.response.code() = $code")
-            if (code == HTTP_OK) result = response.body()
-        } catch (ex: Exception) {
-            LogUtil.e(TAG, "$logStr.Exception", ex)
-        }
-        return removeNullFromSingerType(result)
     }
 
     fun getSongs(pageSize : Int, pageNo : Int): SongList? {
@@ -405,50 +366,6 @@ class U2bKkRestApiSync private constructor() {
         return removeNullFromSong(result)
     }
 
-    fun getSingersBySingerType(singerType: SingerType, pageSize: Int, pageNo: Int): SingerList? {
-        val logStr = "getSingersBySingerType"
-        LogUtil.d(TAG, logStr)
-        val areaId = singerType.id
-        val sex = singerType.sex
-        val orderBy = "SingNa" // singer's name
-        var result:SingerList? = null
-        try {
-            val response = apiInterface.getSingersBySingerTypeId(
-                areaId, sex, pageSize,
-                pageNo, orderBy).execute()
-            LogUtil.d(TAG, "$logStr.Successful = ${response.isSuccessful}")
-            val code = response.code()
-            LogUtil.d(TAG, "$logStr.response.code() = $code")
-            if (code == HTTP_OK) result = response.body()
-        } catch (ex: Exception) {
-            LogUtil.e(TAG, "$logStr.Exception", ex)
-        }
-        return removeNullFromSinger(result)
-    }
-
-    fun getSingersBySingerType(singerType: SingerType,
-                               pageSize: Int, pageNo: Int,
-                               filter: String?): SingerList? {
-        val logStr = "getSingersBySingerType.filter = $filter"
-        LogUtil.d(TAG, logStr)
-        val areaId = singerType.id
-        val sex = singerType.sex
-        val orderBy = "SingNa" // singer's name
-        var result:SingerList? = null
-        try {
-            val response = apiInterface.getSingersBySingerTypeIdWithFilter(
-                areaId, sex, pageSize,
-                pageNo, orderBy, filter).execute()
-            LogUtil.d(TAG, "$logStr.Successful = ${response.isSuccessful}")
-            val code = response.code()
-            LogUtil.d(TAG, "$logStr.response.code() = $code")
-            if (code == HTTP_OK) result = response.body()
-        } catch (ex: Exception) {
-            LogUtil.e(TAG, "$logStr.Exception", ex)
-        }
-        return removeNullFromSinger(result)
-    }
-
     fun getNewSongsWithFilter(pageSize: Int, pageNo: Int,
                               filter: String): SongList? {
         val logStr = "getNewSongsWithFilter"
@@ -573,37 +490,5 @@ class U2bKkRestApiSync private constructor() {
             }
         }
         return singerList
-    }
-
-    private fun removeNullFromSingerArea(singerAreaList: SingerAreaList?): SingerAreaList? {
-        // The data from cloud could have null element
-        LogUtil.d(TAG, "removeNullFromSingerArea")
-        singerAreaList?.let {
-            for (singerArea: SingerArea? in it.singerAreas) {
-                singerArea?.apply {
-                    id = id ?: 0
-                    areaNo = areaNo ?: ""
-                    areaNa = areaNa ?: ""
-                    areaEn = areaEn ?: ""
-                }
-            }
-        }
-        return singerAreaList
-    }
-
-    private fun removeNullFromSingerType(singerTypeList: SingerTypeList?): SingerTypeList? {
-        // The data from cloud could have null element
-        LogUtil.d(TAG, "removeNullFromSingerType")
-        singerTypeList?.let {
-            for (singerType: SingerType? in it.singerTypes) {
-                singerType?.apply {
-                    id = id ?: 0
-                    areaNo = areaNo ?: ""
-                    areaNa = areaNa ?: ""
-                    areaEn = areaEn ?: ""
-                }
-            }
-        }
-        return singerTypeList
     }
 }

@@ -1,9 +1,7 @@
 package com.smile.u2bkaraoke.retrofit
 
 import com.smile.u2bkaraoke.model.LanguageList
-import com.smile.u2bkaraoke.model.SingerAreaList
 import com.smile.u2bkaraoke.model.SingerList
-import com.smile.u2bkaraoke.model.SingerTypeList
 import com.smile.u2bkaraoke.model.Song
 import com.smile.u2bkaraoke.model.SongList
 import retrofit2.Call
@@ -18,31 +16,6 @@ interface U2bKkApiInterface {
 
     @GET("api/Singers/{pageSize}/{pageNo}/{orderBy}/{filter}")
     fun getSingers(
-        @Path("pageSize") pageSize: Int,
-        @Path("pageNo") pageNo: Int,
-        @Path("orderBy") orderBy: String?,
-        @Path("filter") filter: String?
-    ): Call<SingerList>
-
-    @GET("api/Singareas")
-    fun getAllSingerAreas(): Call<SingerAreaList>
-
-    @GET("api/Singareas/SingerTypes")
-    fun getAllSingerTypes(): Call<SingerTypeList>
-
-    @GET("api/Singareas/{id}/Singers/{sex}/{pageSize}/{pageNo}/{orderBy}")
-    fun getSingersBySingerTypeId(
-        @Path("id") id: Int,
-        @Path("sex") sex: String?,
-        @Path("pageSize") pageSize: Int,
-        @Path("pageNo") pageNo: Int,
-        @Path("orderBy") orderBy: String?
-    ): Call<SingerList>
-
-    @GET("api/Singareas/{id}/Singers/{sex}/{pageSize}/{pageNo}/{orderBy}/{filter}")
-    fun getSingersBySingerTypeIdWithFilter(
-        @Path("id") id: Int,
-        @Path("sex") sex: String?,
         @Path("pageSize") pageSize: Int,
         @Path("pageNo") pageNo: Int,
         @Path("orderBy") orderBy: String?,

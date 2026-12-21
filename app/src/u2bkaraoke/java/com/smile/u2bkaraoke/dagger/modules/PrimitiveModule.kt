@@ -5,7 +5,6 @@ import androidx.fragment.app.Fragment
 import com.smile.karaoke.interfaces.RecyclerItemListener
 import com.smile.u2bkaraoke.model.Language
 import com.smile.u2bkaraoke.model.Singer
-import com.smile.u2bkaraoke.model.SingerArea
 import com.smile.u2bkaraoke.model.Song
 import dagger.Module
 import dagger.Provides
@@ -49,13 +48,6 @@ class PrimitiveModule {
     @Named("SongArrayList")
     fun songArrayListProvider(@Named("PrimitiveModule")list : ArrayList<Song>?) :
             ArrayList<Song>? {
-        return list
-    }
-
-    @Provides
-    @Named("SingerAreaArrayList")
-    fun singerAreaArrayListProvider(@Named("PrimitiveModule")list :
-                                    ArrayList<SingerArea>?) : ArrayList<SingerArea>? {
         return list
     }
 
