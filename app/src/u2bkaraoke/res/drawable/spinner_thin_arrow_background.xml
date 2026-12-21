@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- State background colors -->
+    <item android:drawable="@drawable/spinner_dropdown_selector" />
+
+    <!-- Dropdown arrow -->
+    <item
+        android:drawable="@drawable/spinner_thin_arrow"
+        android:gravity="end|center_vertical"
+        android:right="4dp" />
+</layer-list>
