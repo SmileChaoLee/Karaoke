@@ -230,15 +230,19 @@ open class SongListFragment : U2bKKBaseFragment(), RecyclerItemListener {
         }
     }
 
-    private fun setupLanguageSpinner() {
+    private fun updateLanguageSpinner(languageNames: List<String>) {
         val act = activity ?: return
         languageSpinner?.adapter = ArrayAdapter(
             act,
             android.R.layout.simple_spinner_item,
-            listOf(getString(R.string.allString))
+            languageNames
         ).also { adapter ->
             adapter.setDropDownViewResource(R.layout.spinner_dropdown_item_layout)
         }
+    }
+
+    private fun setupLanguageSpinner() {
+        updateLanguageSpinner(listOf(getString(R.string.allString)))
     }
 
     private fun setupWordCountSpinner() {
@@ -289,13 +293,7 @@ open class SongListFragment : U2bKKBaseFragment(), RecyclerItemListener {
             availableLanguages = result.languages
             val languageNames = listOf(getString(R.string.allString)) +
                     availableLanguages.map { it.langNa }
-            languageSpinner?.adapter = ArrayAdapter(
-                act,
-                android.R.layout.simple_spinner_item,
-                languageNames
-            ).also { adapter ->
-                adapter.setDropDownViewResource(R.layout.spinner_dropdown_item_layout)
-            }
+            updateLanguageSpinner(languageNames)
             languageSpinner?.onItemSelectedListener =
                 object : AdapterView.OnItemSelectedListener {
                     override fun onItemSelected(
