@@ -48,6 +48,7 @@
     <string name="addString">Tambah</string>
     <string name="editString">Edit</string>
     <string name="deleteString">Hapus</string>
+    <string name="searchString">Cari</string>
     <string name="no_my_favorites">Tidak ada favorit</string>
     <string name="noFilesSelectedString">Tidak ada file yang dipilih</string>
     <string name="bufferingString">Buffering…</string>

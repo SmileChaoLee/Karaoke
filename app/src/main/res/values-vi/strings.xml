@@ -48,6 +48,7 @@
     <string name="addString">Thêm</string>
     <string name="editString">Sửa</string>
     <string name="deleteString">Xóa</string>
+    <string name="searchString">Tìm kiếm</string>
     <string name="no_my_favorites">Không có mục yêu thích</string>
     <string name="noFilesSelectedString">Chưa chọn tệp nào</string>
     <string name="bufferingString">Đang đệm …</string>

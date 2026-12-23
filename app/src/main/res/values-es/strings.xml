@@ -48,6 +48,7 @@
     <string name="addString">Añadir</string>
     <string name="editString">Editar</string>
     <string name="deleteString">Eliminar</string>
+    <string name="searchString">Buscar</string>
     <string name="no_my_favorites">No hay favoritos</string>
     <string name="noFilesSelectedString">No hay archivos seleccionados</string>
     <string name="bufferingString">Almacenando en búfer…</string>

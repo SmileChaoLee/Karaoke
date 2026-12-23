@@ -48,6 +48,7 @@
     <string name="addString">新增</string>
     <string name="editString">修改</string>
     <string name="deleteString">删除</string>
+    <string name="searchString">搜尋</string>
     <string name="no_my_favorites">没有收藏</string>
     <string name="noFilesSelectedString">没有选择文件</string>
     <string name="bufferingString">缓冲中 …</string>

@@ -48,6 +48,7 @@
     <string name="addString">เพิ่ม</string>
     <string name="editString">แก้ไข</string>
     <string name="deleteString">ลบ</string>
+    <string name="searchString">ค้นหา</string>
     <string name="no_my_favorites">ไม่มีรายการโปรด</string>
     <string name="noFilesSelectedString">ไม่ได้เลือกไฟล์</string>
     <string name="bufferingString">กำลังบัฟเฟอร์…</string>

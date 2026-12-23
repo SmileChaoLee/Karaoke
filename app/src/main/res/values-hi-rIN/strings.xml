@@ -48,6 +48,7 @@
     <string name="addString">जोड़ें</string>
     <string name="editString">संपादित करें</string>
     <string name="deleteString">हटाएँ</string>
+    <string name="searchString">खोजें</string>
     <string name="no_my_favorites">कोई पसंदीदा नहीं</string>
     <string name="noFilesSelectedString">कोई फ़ाइल नहीं चुनी गई</string>
     <string name="bufferingString">बफ़रिंग…</string>

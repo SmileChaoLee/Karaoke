@@ -48,6 +48,7 @@
     <string name="addString">Idagdag</string>
     <string name="editString">I-edit</string>
     <string name="deleteString">Tanggalin</string>
+    <string name="searchString">Maghanap</string>
     <string name="no_my_favorites">Walang mga paborito</string>
     <string name="noFilesSelectedString">Walang napiling file</string>
     <string name="bufferingString">Nagba-buffer…</string>

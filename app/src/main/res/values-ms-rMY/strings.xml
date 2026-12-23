@@ -48,6 +48,7 @@
     <string name="addString">Tambah</string>
     <string name="editString">Sunting</string>
     <string name="deleteString">Padam</string>
+    <string name="searchString">Cari</string>
     <string name="no_my_favorites">Tiada kegemaran</string>
     <string name="noFilesSelectedString">Tiada fail dipilih</string>
     <string name="bufferingString">Menimbal…</string>

@@ -47,6 +47,7 @@
     <string name="addString">Add</string>
     <string name="editString">Edit</string>
     <string name="deleteString">Delete</string>
+    <string name="searchString">Search</string>
     <string name="no_my_favorites">No Favorites</string>
     <string name="noFilesSelectedString">No files selected</string>
     <string name="bufferingString">Buffering …</string>

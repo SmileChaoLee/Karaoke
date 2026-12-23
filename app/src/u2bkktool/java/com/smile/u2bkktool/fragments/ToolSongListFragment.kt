@@ -134,6 +134,12 @@ class ToolSongListFragment: SongListFragment() {
         addActionButton(R.string.deleteString) {
             deleteSong(song.id)
         }
+        addActionButton(R.string.searchString) {
+            U2bPlayerUtil.saveKeyword(act, songSearchTerm(song))
+            val nIntent = Intent(act, U2bKTPlayActivity::class.java)
+            nIntent.putExtra(U2bKKConstants.SEARCHED_SONG, song)
+            searchToolLauncher.launch(nIntent)
+        }
 
         dialog.setContentView(buttons)
         dialog.show()

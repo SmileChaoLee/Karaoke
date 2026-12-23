@@ -48,6 +48,7 @@
     <string name="addString">ထည့်ရန်</string>
     <string name="editString">တည်းဖြတ်ရန်</string>
     <string name="deleteString">ဖျက်ရန်</string>
+    <string name="searchString">ရှာရန်</string>
     <string name="no_my_favorites">အကြိုက်ဆုံးများ မရှိပါ</string>
     <string name="noFilesSelectedString">ဖိုင်များကို မရွေးထားပါ</string>
     <string name="bufferingString">ဘာဖာလုပ်နေသည်…</string>
