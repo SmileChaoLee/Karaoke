@@ -596,7 +596,7 @@ open class SongListFragment : U2bKKBaseFragment(), RecyclerItemListener {
                         LogUtil.d(TAG, "$logStr.SingerOrdered")
                         restApi.let { rApi ->
                             val singer = objectPassed as? Singer ?: Singer()
-                            tempList = rApi.getSongsBySinger(singer, pageSize, pageNo, vFilter)
+                            tempList = rApi.getSongsBySingerWithFilter(singer, pageSize, pageNo, vFilter)
                             objectPassed = singer
                         }
                     }

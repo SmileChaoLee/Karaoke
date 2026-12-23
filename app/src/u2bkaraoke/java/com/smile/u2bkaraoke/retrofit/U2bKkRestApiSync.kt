@@ -166,9 +166,9 @@ class U2bKkRestApiSync private constructor() {
         return removeNullFromSong(result)
     }
 
-    fun getSongsBySinger(singer: Singer, pageSize: Int, pageNo: Int,
-                         filter: String): SongList? {
-        val logStr = "getSongsBySinger"
+    fun getSongsBySingerWithFilter(singer: Singer, pageSize: Int, pageNo: Int,
+                                   filter: String): SongList? {
+        val logStr = "getSongsBySingerWithFilter"
         LogUtil.d(TAG, "$logStr.filter = $filter")
         val singerId = singer.id
         val orderBy = "SongNa" // order by song's name
