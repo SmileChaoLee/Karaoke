@@ -1,7 +1,5 @@
 package com.smile.u2bkktool.fragments
 
-import android.app.Activity.RESULT_OK
-import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import android.view.View
@@ -13,6 +11,7 @@ import com.smile.karaoke.utilities.LogUtil
 import com.smile.smilelibraries.utilities.ScreenUtil
 import com.smile.u2bkaraoke.model.Song
 import com.smile.u2bkaraoke.u2bkaok_constants.U2bKKConstants
+import com.smile.u2bkaraoke.utilities.U2bKaOkUtil
 import com.smile.u2bkktool.utilities.U2bKkToUtil
 import com.smile.u2bplayer.fragments.SearchYTFragment
 import com.smile.u2bplayer.models.U2bSingleton
@@ -101,17 +100,7 @@ class SearchToolFragment : SearchYTFragment() {
     override fun setClickListeners() {
         super.setClickListeners()
         exitImageButton?.setOnClickListener {
-            activity?.let { act ->
-                val returnIntent = Intent()
-                Bundle().apply {
-                    putInt(U2bKKConstants.SONG_LIST_POSITION, songPosition)
-                    putParcelable(U2bKKConstants.SEARCHED_SONG, dataSong)
-                    returnIntent.putExtras(this@apply)
-                    // can bundle some data to previous activity
-                    act.setResult(RESULT_OK, returnIntent)
-                    act.finish()
-                }
-            }
+            U2bKaOkUtil.returnToPrevious(activity)
         }
     }
 }

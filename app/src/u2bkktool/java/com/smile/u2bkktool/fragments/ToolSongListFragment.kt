@@ -33,7 +33,10 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import androidx.core.view.isNotEmpty
 import androidx.core.graphics.drawable.toDrawable
+import com.smile.karaoke.BuildConfig
 import com.smile.smilelibraries.utilities.ScreenUtil
+import com.smile.u2bkaraoke.utilities.U2bKaOkUtil
+import com.smile.u2bplayer.u2bplay_constants.PrivateConstants
 
 class ToolSongListFragment: SongListFragment() {
 
@@ -136,9 +139,19 @@ class ToolSongListFragment: SongListFragment() {
         }
         addActionButton(R.string.searchString) {
             U2bPlayerUtil.saveKeyword(act, songSearchTerm(song))
-            val nIntent = Intent(act, U2bKTPlayActivity::class.java)
-            nIntent.putExtra(U2bKKConstants.SEARCHED_SONG, song)
-            searchToolLauncher.launch(nIntent)
+            val searchToolFragment = SearchToolFragment().apply {
+                arguments = Bundle().apply {
+                    putInt(U2bKKConstants.SONG_LIST_POSITION, position)
+                    putParcelable(U2bKKConstants.SEARCHED_SONG, song)
+                    applicationId = BuildConfig.APPLICATION_ID
+                    apiKey = when (applicationId) {
+                        "com.smile.u2bkktool" -> PrivateConstants.API_KEY2
+                        "com.smile.u2bkktool2" -> PrivateConstants.API_KEY3
+                        else -> PrivateConstants.API_KEY
+                    }
+                }
+            }
+            U2bKaOkUtil.beginTransaction(parentFragmentManager, fragContainerId, searchToolFragment)
         }
 
         dialog.setContentView(buttons)

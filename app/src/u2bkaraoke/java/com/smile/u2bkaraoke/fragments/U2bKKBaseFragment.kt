@@ -47,7 +47,7 @@ abstract class U2bKKBaseFragment : Fragment() {
             LogUtil.d(TAG, "onCreate.playSongs = $playSongs")
             fragContainerId = this.id   // container id of the fragment
             mFragManager = it.supportFragmentManager
-            val tabText = arrayOf(getString(R.string.selectStr), getString(R.string.my_favorites))
+            // val tabText = arrayOf(getString(R.string.selectStr), getString(R.string.my_favorites))
         }
         LogUtil.d(TAG, "onCreate.finished")
     }
@@ -63,7 +63,7 @@ abstract class U2bKKBaseFragment : Fragment() {
             isFocusable = true
             isFocusableInTouchMode = true
             requestFocus()
-            setOnKeyListener {_, keyCode, event ->
+            setOnKeyListener {_, _, _ ->
                 exitImageButton?.post { exitImageButton?.requestFocus() }
                 return@setOnKeyListener false
             }

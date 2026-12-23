@@ -2,6 +2,7 @@ package com.smile.u2bkaraoke
 
 import android.app.Activity
 import android.os.Bundle
+import android.widget.ImageButton
 import androidx.annotation.OptIn
 import androidx.fragment.app.FragmentActivity
 import androidx.media3.common.util.UnstableApi
@@ -10,6 +11,7 @@ import com.google.android.material.tabs.TabLayout.OnTabSelectedListener
 import com.smile.karaoke.BaseActivity
 import com.smile.karaoke.R
 import com.smile.karaoke.constants.CommonConstants
+import com.smile.karaoke.fragments.ItemsBaseFragment
 import com.smile.karaoke.utilities.LogUtil
 import com.smile.karaoke.utilities.PermissionUtil
 import com.smile.u2bkaraoke.fragments.U2bKKBaseFragment
@@ -167,7 +169,17 @@ abstract class U2bKkBaseActivity : BaseActivity(), U2bKkFunc {
                 0 -> {
                     LogUtil.d(TAG, "becomeVisible.index.0")
                     supportFragmentManager.findFragmentById(fmContainerId)?.let { curF ->
-                        val exitButton = (curF as U2bKKBaseFragment).exitImageButton
+                        val exitButton: ImageButton? = when (curF) {
+                            is U2bKKBaseFragment -> {
+                                curF.exitImageButton
+                            }
+                            is ItemsBaseFragment -> {
+                                curF.exitImageButton
+                            }
+                            else -> {
+                                null
+                            }
+                        }
                         tab.postDelayed({
                             exitButton?.requestFocus()
                         }, delayTime)

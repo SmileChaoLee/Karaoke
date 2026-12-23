@@ -172,10 +172,13 @@ abstract class PlayerBaseFragment : Fragment(),
         if (newFocus != null) {
             // A child view just gained focus
             val unknowId = "Unknown ID"
-            val viewIdName = try {
-                resources.getResourceEntryName(newFocus.id)
-            } catch (e: Exception) {
-                LogUtil.e(TAG,"$logStr.Exception", e)
+            val viewIdName = if (newFocus.id != View.NO_ID && newFocus.id > 0) {
+                try {
+                    resources.getResourceEntryName(newFocus.id)
+                } catch (_: Exception) {
+                    unknowId
+                }
+            } else {
                 unknowId
             }
             LogUtil.d(TAG,"$logStr.View gained focus.$viewIdName (Type: ${newFocus.javaClass.simpleName})")
