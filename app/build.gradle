@@ -118,8 +118,14 @@ android {
         }
         register("u2bkaraoke") {
             dimension = "karaoke"
-            versionCode 120
-            versionName "1.20"
+            versionCode 121
+            versionName "1.21"
+            applicationId = "com.smile.u2bkaraoke"
+        }
+        register("u2bkaraoke2") {
+            dimension = "karaoke"
+            versionCode 121
+            versionName "1.21"
             applicationId = "com.smile.u2bkaraoke"
         }
         register("u2bkktool") {
@@ -220,6 +226,15 @@ android {
             res.srcDirs += ["src/u2bkaraoke/res", "src/u2bplayer/res"]
             manifest {
                 srcFile "src/u2bkaraoke/AndroidManifest.xml"
+            }
+        }
+
+        u2bkaraoke2 {
+            java.srcDirs += ["src/u2bkaraoke2/java", "src/u2bkaraoke/java",
+                             "src/u2bplayer/java"]
+            res.srcDirs += ["src/u2bkaraoke/res", "src/u2bplayer/res"]
+            manifest {
+                srcFile "src/u2bkaraoke2/AndroidManifest.xml"
             }
         }
 
