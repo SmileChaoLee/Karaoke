@@ -4,8 +4,6 @@ import android.app.Activity
 import android.widget.FrameLayout
 import android.widget.LinearLayout
 import com.google.android.ads.nativetemplates.TemplateView
-import com.google.android.gms.ads.MobileAds
-import com.google.android.gms.ads.initialization.InitializationStatus
 import com.smile.karaoke.SmileAppBase
 import com.smile.karaoke.utilities.LogUtil
 import com.smile.nativetemplates_models.GoogleAdMobNativeTemplate
