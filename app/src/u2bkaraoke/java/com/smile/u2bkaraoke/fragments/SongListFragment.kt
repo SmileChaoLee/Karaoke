@@ -103,17 +103,17 @@ open class SongListFragment : U2bKKBaseFragment(), RecyclerItemListener {
         numOfWords = 0
         objectPassed = null
         arguments?.let { args ->
-            orderedFrom = args.getInt(U2bKKConstants.OrderedFrom, 0)
-            activityTitle = args.getString(U2bKKConstants.SongListTitle, "").trim()
+            orderedFrom = args.getInt(U2bKKConstants.ORDERED_FROM, 0)
+            activityTitle = args.getString(U2bKKConstants.SONG_LIST_TITLE, "").trim()
             when (orderedFrom) {
-                U2bKKConstants.SingerOrdered -> {
+                U2bKKConstants.SINGER_ORDER -> {
                     objectPassed = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                        args.getParcelable(U2bKKConstants.SingerParcelable, Singer::class.java)
-                    } else args.getParcelable(U2bKKConstants.SingerParcelable)
+                        args.getParcelable(U2bKKConstants.SINGER_PARCELABLE, Singer::class.java)
+                    } else args.getParcelable(U2bKKConstants.SINGER_PARCELABLE)
                 }
             }
         }
-        if (orderedFrom == U2bKKConstants.ALL_SONG_ORDERED) {
+        if (orderedFrom == U2bKKConstants.ALL_SONG_ORDER) {
             activityTitle = getString(R.string.allSongsString)
         }
         LogUtil.d(TAG, "onCreate.orderedFrom = $orderedFrom")
@@ -585,14 +585,14 @@ open class SongListFragment : U2bKKBaseFragment(), RecyclerItemListener {
             withContext(Dispatchers.IO) {
                 val restApi = U2bKkRestApiSync.getApiSync()
                 when (orderedFrom) {
-                    U2bKKConstants.ALL_SONG_ORDERED -> {
+                    U2bKKConstants.ALL_SONG_ORDER -> {
                         LogUtil.d(TAG, "$logStr.ALL_SONG_ORDERED")
                         restApi.let { rApi ->
                             LogUtil.d(TAG, "retrieveSongList.ALL_SONG_ORDERED.vFilter = $vFilter")
                             tempList = rApi.getSongsWithFilter(pageSize, pageNo, vFilter)
                         }
                     }
-                    U2bKKConstants.SingerOrdered -> {
+                    U2bKKConstants.SINGER_ORDER -> {
                         LogUtil.d(TAG, "$logStr.SingerOrdered")
                         restApi.let { rApi ->
                             val singer = objectPassed as? Singer ?: Singer()
@@ -600,13 +600,13 @@ open class SongListFragment : U2bKKBaseFragment(), RecyclerItemListener {
                             objectPassed = singer
                         }
                     }
-                    U2bKKConstants.NewSongOrdered -> {
+                    U2bKKConstants.NEW_SONG_ORDER -> {
                         LogUtil.d(TAG, "$logStr.NewSongOrdered")
                         restApi.let { rApi ->
                             tempList = rApi.getNewSongsWithFilter(pageSize, pageNo, vFilter)
                         }
                     }
-                    U2bKKConstants.HotSongOrdered -> {
+                    U2bKKConstants.HOT_SONG_ORDER -> {
                         LogUtil.d(TAG, "$logStr.HotSongOrdered")
                         restApi.let { rApi ->
                             tempList = rApi.getHotSongsWithFilter(pageSize, pageNo, vFilter)

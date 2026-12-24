@@ -53,6 +53,13 @@ class ToolSongListFragment: SongListFragment() {
         ) { result ->
             if (result.resultCode == Activity.RESULT_OK) retrieveSongList()
         }
+        parentFragmentManager.setFragmentResultListener(
+            U2bKKConstants.SEARCH_TOOL_RESULT,
+            this
+        ) { _, _ ->
+            // Re-fetches using the existing pageNo, filterString, and spinner selections
+            retrieveSongList()
+        }
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -151,7 +158,12 @@ class ToolSongListFragment: SongListFragment() {
                     }
                 }
             }
-            U2bKaOkUtil.beginTransaction(parentFragmentManager, fragContainerId, searchToolFragment)
+            U2bKaOkUtil.beginTransaction(
+                fm = parentFragmentManager,
+                fragContainerId = fragContainerId,
+                nFragment = searchToolFragment,
+                currentFragment = this@ToolSongListFragment
+            )
         }
 
         dialog.setContentView(buttons)

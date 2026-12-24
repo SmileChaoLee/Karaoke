@@ -19,18 +19,23 @@ object U2bKaOkUtil {
     fun beginTransaction(fm: FragmentManager,
                          fragContainerId: Int,
                          nFragment: Fragment,
-                         fragmentTag: String? = null) {
+                         fragmentTag: String? = null,
+                         currentFragment: Fragment? = null
+    ) {
         LogUtil.d(TAG, "beginTransaction.fm.isStateSaved = ${fm.isStateSaved}")
         Handler(Looper.getMainLooper()).post {
             val fTag = fragmentTag ?: FRAGMENT_TAG
             fm.beginTransaction().apply {
-                replace(fragContainerId, nFragment, fTag)
+                if (currentFragment != null) {
+                    hide(currentFragment)
+                    add(fragContainerId, nFragment, fTag)
+                } else {
+                    replace(fragContainerId, nFragment, fTag)
+                }
                 addToBackStack(null)
                 commit()
             }
             fm.executePendingTransactions()
-            // val curF = fm.findFragmentByTag(fTag)
-            // LogUtil.d(TAG, "beginTransaction.curF = $curF")
         }
     }
 }

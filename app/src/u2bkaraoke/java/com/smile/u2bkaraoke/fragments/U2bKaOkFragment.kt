@@ -110,7 +110,7 @@ class U2bKaOkFragment: U2bKKBaseFragment() {
             mFragManager?.let { fm ->
                 val nFragment = kkFunc.getSongListFragment().apply {
                     arguments = Bundle().apply {
-                        putInt(U2bKKConstants.OrderedFrom, U2bKKConstants.ALL_SONG_ORDERED)
+                        putInt(U2bKKConstants.ORDERED_FROM, U2bKKConstants.ALL_SONG_ORDER)
                     }
                 }
                 U2bKaOkUtil.beginTransaction(fm, fragContainerId, nFragment)
@@ -126,9 +126,9 @@ class U2bKaOkFragment: U2bKKBaseFragment() {
             mFragManager?.let { fm ->
                 val nFragment = kkFunc.getSongListFragment().apply {
                     arguments = Bundle().apply {
-                        putInt(U2bKKConstants.OrderedFrom, U2bKKConstants.NewSongOrdered)
+                        putInt(U2bKKConstants.ORDERED_FROM, U2bKKConstants.NEW_SONG_ORDER)
                         val listTitle = act.getString(R.string.newString)
-                        putString(U2bKKConstants.SongListTitle, listTitle)
+                        putString(U2bKKConstants.SONG_LIST_TITLE, listTitle)
                     }
                 }
                 U2bKaOkUtil.beginTransaction(fm, fragContainerId, nFragment)
@@ -138,9 +138,9 @@ class U2bKaOkFragment: U2bKKBaseFragment() {
             mFragManager?.let { fm ->
                 val nFragment = kkFunc.getSongListFragment().apply {
                     arguments = Bundle().apply {
-                        putInt(U2bKKConstants.OrderedFrom, U2bKKConstants.HotSongOrdered)
+                        putInt(U2bKKConstants.ORDERED_FROM, U2bKKConstants.HOT_SONG_ORDER)
                         val listTitle = act.getString(R.string.hotString)
-                        putString(U2bKKConstants.SongListTitle, listTitle)
+                        putString(U2bKKConstants.SONG_LIST_TITLE, listTitle)
                     }
                 }
                 U2bKaOkUtil.beginTransaction(fm, fragContainerId, nFragment)

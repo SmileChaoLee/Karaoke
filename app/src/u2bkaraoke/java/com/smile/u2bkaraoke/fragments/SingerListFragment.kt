@@ -176,9 +176,9 @@ class SingerListFragment : U2bKKBaseFragment(), RecyclerItemListener {
                 textFontSize,  Toast.LENGTH_SHORT)
             val nFragment = kkFunc.getSongListFragment().apply {
                 arguments = Bundle().apply {
-                    putInt(U2bKKConstants.OrderedFrom, U2bKKConstants.SingerOrdered)
-                    putString(U2bKKConstants.SongListTitle, singer.singNa)
-                    putParcelable(U2bKKConstants.SingerParcelable, singer)
+                    putInt(U2bKKConstants.ORDERED_FROM, U2bKKConstants.SINGER_ORDER)
+                    putString(U2bKKConstants.SONG_LIST_TITLE, singer.singNa)
+                    putParcelable(U2bKKConstants.SINGER_PARCELABLE, singer)
                 }
             }
             U2bKaOkUtil.beginTransaction(fragManager, fragContainerId, nFragment)
