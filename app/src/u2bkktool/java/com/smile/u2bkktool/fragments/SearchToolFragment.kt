@@ -101,7 +101,7 @@ class SearchToolFragment : SearchYTFragment() {
         super.setClickListeners()
         exitImageButton?.setOnClickListener {
             parentFragmentManager.setFragmentResult(
-                U2bKKConstants.SEARCH_TOOL_RESULT,
+                U2bKKConstants.RETURN_FROM_FRAGMENT,
                 Bundle.EMPTY
             )
             U2bKaOkUtil.returnToPrevious(activity)

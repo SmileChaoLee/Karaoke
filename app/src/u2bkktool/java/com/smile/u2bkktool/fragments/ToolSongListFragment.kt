@@ -54,7 +54,7 @@ class ToolSongListFragment: SongListFragment() {
             if (result.resultCode == Activity.RESULT_OK) retrieveSongList()
         }
         parentFragmentManager.setFragmentResultListener(
-            U2bKKConstants.SEARCH_TOOL_RESULT,
+            U2bKKConstants.RETURN_FROM_FRAGMENT,
             this
         ) { _, _ ->
             // Re-fetches using the existing pageNo, filterString, and spinner selections

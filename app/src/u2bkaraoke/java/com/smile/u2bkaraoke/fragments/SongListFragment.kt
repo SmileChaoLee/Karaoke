@@ -43,6 +43,7 @@ import com.smile.u2bkaraoke.model.SongList
 import com.smile.u2bkaraoke.adapters.SongListAdapter
 import com.smile.u2bkaraoke.model.Song
 import com.smile.u2bkaraoke.retrofit.U2bKkRestApiSync
+import com.smile.u2bkaraoke.utilities.U2bKaOkUtil
 import com.smile.u2bplayer.u2bplay_constants.U2bPlayConstants
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -462,6 +463,16 @@ open class SongListFragment : U2bKKBaseFragment(), RecyclerItemListener {
             addToFavoriteDatabase()
         }
         super.setClickListeners()
+        if (orderedFrom == U2bKKConstants.SINGER_ORDER) {
+            // Only for singer order
+            exitImageButton?.setOnClickListener {
+                parentFragmentManager.setFragmentResult(
+                    U2bKKConstants.RETURN_FROM_FRAGMENT,
+                    Bundle.EMPTY
+                )
+                U2bKaOkUtil.returnToPrevious(activity)
+            }
+        }
     }
 
     override fun setButtonsSize() {

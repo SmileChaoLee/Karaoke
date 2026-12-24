@@ -62,6 +62,13 @@ class SingerListFragment : U2bKKBaseFragment(), RecyclerItemListener {
             if (it is U2bKkFunc) mU2bKkFunc = it
             LogUtil.d(TAG, "onCreate.u2bKkFunc = $mU2bKkFunc")
         }
+        parentFragmentManager.setFragmentResultListener(
+            U2bKKConstants.RETURN_FROM_FRAGMENT,
+            this
+        ) { _, _ ->
+            // Re-fetches using the existing pageNo, filterString, and spinner selections
+            retrieveSingerList()
+        }
     }
 
     override fun onCreateView(
@@ -181,7 +188,13 @@ class SingerListFragment : U2bKKBaseFragment(), RecyclerItemListener {
                     putParcelable(U2bKKConstants.SINGER_PARCELABLE, singer)
                 }
             }
-            U2bKaOkUtil.beginTransaction(fragManager, fragContainerId, nFragment)
+            U2bKaOkUtil.beginTransaction(
+                fm = fragManager,
+                fragContainerId = fragContainerId,
+                nFragment = nFragment,
+                fragmentTag = null,
+                currentFragment = this@SingerListFragment
+            )
         }
     }
 
