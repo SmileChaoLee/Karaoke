@@ -86,7 +86,7 @@ open class SongListFragment : U2bKKBaseFragment(), RecyclerItemListener {
     private var pageSize = 10
     private var totalPages = 0
     private val selectedSongInfos : ArrayList<SongInfo> = ArrayList()
-    val selectedSongs : ArrayList<Pair<Song, Int>> = ArrayList()
+    private val selectedSongs : ArrayList<Song> = ArrayList()
     lateinit var searchToolLauncher: ActivityResultLauncher<Intent>
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -360,7 +360,7 @@ open class SongListFragment : U2bKKBaseFragment(), RecyclerItemListener {
         super.onDestroy()
     }
 
-    open fun inAddToFavoriteDatabase(act: FragmentActivity) {
+    private fun inAddToFavoriteDatabase(act: FragmentActivity) {
         LogUtil.d(TAG,"inAddToFavoriteDatabase" )
         lifecycleScope.launch(Dispatchers.IO) {
             if (DatabaseUtil.addSongsToFavorites(act,
@@ -390,18 +390,17 @@ open class SongListFragment : U2bKKBaseFragment(), RecyclerItemListener {
     }
 
     open fun inPlaySelectedSongList(songInfos: ArrayList<SongInfo>,
-                                    songPs: ArrayList<Pair<Song, Int>>
+                                    songPs: ArrayList<Song>
     ) {
-        LogUtil.d(TAG,"inPlaySelectedSongList" )
+        val logStr = "inPlaySelectedSongList"
+        LogUtil.d(TAG,logStr )
         playSongs?.playSongList(songInfos, false)
         // update remote database
         lifecycleScope.launch(Dispatchers.IO) {
-            var song: Song
             for (songP in songPs) {
-                song = songP.first
-                song.orderNum += 1
-                val result = U2bKkRestApiSync.getApiSync().updateOneSong(song.id, song)
-                LogUtil.d(TAG, "inPlaySelectedSongList.result = $result")
+                songP.orderNum += 1
+                val result = U2bKkRestApiSync.getApiSync().updateOneSong(songP.id, songP)
+                LogUtil.d(TAG, "$logStr.result = $result")
             }
             selectedSongInfos.clear()
             selectedSongs.clear()
@@ -409,7 +408,7 @@ open class SongListFragment : U2bKKBaseFragment(), RecyclerItemListener {
     }
 
     private fun playSelectedSongList(songInfos: ArrayList<SongInfo>,
-                                     songPs: ArrayList<Pair<Song, Int>>
+                                     songPs: ArrayList<Song>
     ) {
         inPlaySelectedSongList(songInfos, songPs)
     }
@@ -517,7 +516,7 @@ open class SongListFragment : U2bKKBaseFragment(), RecyclerItemListener {
                 LogUtil.d(TAG, "onItemClick.remove")
                 song.vodYn = "N"
                 selectedSongInfos.remove(songInfo)
-                selectedSongs.remove(Pair(song, position))
+                selectedSongs.remove(song)
                 isUpdated = true
             } else {
                 if (selectedSongInfos.size >= MySingleton.MAX_SONGS) {
@@ -529,7 +528,7 @@ open class SongListFragment : U2bKKBaseFragment(), RecyclerItemListener {
                     LogUtil.d(TAG, "onItemClick.add")
                     song.vodYn = "Y"
                     selectedSongInfos.add(songInfo)
-                    selectedSongs.add(Pair(song, position))
+                    selectedSongs.add(song)
                     isUpdated = true
                 }
             }
@@ -706,7 +705,7 @@ open class SongListFragment : U2bKKBaseFragment(), RecyclerItemListener {
         retrieveSongList()
     }
 
-    fun dataSongToSongInfo(vSong: Song): SongInfo {
+    private fun dataSongToSongInfo(vSong: Song): SongInfo {
         val logStr = "dataSongToSongInfo"
         LogUtil.d(TAG, logStr)
         return SongInfo().apply {
@@ -717,27 +716,22 @@ open class SongListFragment : U2bKKBaseFragment(), RecyclerItemListener {
         }
     }
 
-    private fun dataSongsToSongs(): ArrayList<SongInfo> {
-        val logStr = "dataSongsToSongs"
+    private fun dataSongsToSongInfos(): ArrayList<SongInfo> {
+        val logStr = "dataSongsToSongInfos"
         LogUtil.d(TAG, logStr)
         val songs = ArrayList<SongInfo>()
-        songList.let { list ->
-            val listSongs = list.songs
-            var index = 0
-            for (i in 0 until listSongs.size) {
-                val lSong = listSongs[i]
-                if (lSong.vodYn.uppercase() != "Y") continue
-                songs.add(dataSongToSongInfo(lSong))
-                index++
-                if (index >= MySingleton.MAX_SONGS) {
-                    // excess the max
-                    LogUtil.d(TAG, "$logStr.excess the max")
-                    ScreenUtil.showToast(
-                        activity, getString(R.string.excess_max) +
-                                " ${MySingleton.MAX_SONGS}", textFontSize,
-                        Toast.LENGTH_SHORT)
-                    break
-                }
+        var index = 0
+        for (lSong in selectedSongs) {
+            if (lSong.vodYn.uppercase() != "Y") continue
+            songs.add(dataSongToSongInfo(lSong))
+            index++
+            if (index >= MySingleton.MAX_SONGS) {
+                LogUtil.d(TAG, "$logStr.excess the max")
+                ScreenUtil.showToast(
+                    activity, getString(R.string.excess_max) +
+                            " ${MySingleton.MAX_SONGS}", textFontSize,
+                    Toast.LENGTH_SHORT)
+                break
             }
         }
         return songs

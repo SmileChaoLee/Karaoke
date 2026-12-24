@@ -68,19 +68,8 @@ class ToolSongListFragment: SongListFragment() {
         view.findViewById<RecyclerView>(R.id.songListRecyclerView).adapter = myViewAdapter
     }
 
-    override fun inAddToFavoriteDatabase(act: FragmentActivity) {
-        LogUtil.d(TAG,"inAddToFavoriteDatabase" )
-        val song = selectedSongs[0].first
-        val position = selectedSongs[0].second
-        U2bPlayerUtil.saveKeyword(act, songSearchTerm(song))
-        val nIntent = Intent(act, U2bKTPlayActivity::class.java)
-        nIntent.putExtra(U2bKKConstants.SONG_LIST_POSITION, position)
-        nIntent.putExtra(U2bKKConstants.SEARCHED_SONG, song)
-        searchToolLauncher.launch(nIntent)
-    }
-
     override fun inPlaySelectedSongList(songInfos: ArrayList<SongInfo>,
-                                    songPs: ArrayList<Pair<Song, Int>>
+                                    songPs: ArrayList<Song>
     ) {
         LogUtil.d(TAG,"inPlaySelectedSongList" )
         playSongs?.playSongList(songInfos, true)
@@ -148,7 +137,6 @@ class ToolSongListFragment: SongListFragment() {
             U2bPlayerUtil.saveKeyword(act, songSearchTerm(song))
             val searchToolFragment = SearchToolFragment().apply {
                 arguments = Bundle().apply {
-                    putInt(U2bKKConstants.SONG_LIST_POSITION, position)
                     putParcelable(U2bKKConstants.SEARCHED_SONG, song)
                     applicationId = BuildConfig.APPLICATION_ID
                     apiKey = when (applicationId) {

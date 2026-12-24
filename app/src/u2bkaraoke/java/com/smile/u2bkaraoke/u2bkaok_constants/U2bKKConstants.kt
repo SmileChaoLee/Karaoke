@@ -8,7 +8,6 @@ object U2bKKConstants {
     const val ORDERED_FROM = "OrderedFrom"
     const val SONG_LIST_TITLE = "SongListTitle"
     const val SINGER_PARCELABLE = "SingerParcelable"
-    const val SONG_LIST_POSITION = "SongListPosition"
     const val SEARCHED_SONG = "SearchedSong"
     const val RETURN_FROM_FRAGMENT = "ReturnFromFragment"
     const val CHAO_URL = "http://137.184.120.171/"

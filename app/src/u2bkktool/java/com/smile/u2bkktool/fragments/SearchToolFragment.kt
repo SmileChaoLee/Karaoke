@@ -25,14 +25,12 @@ class SearchToolFragment : SearchYTFragment() {
         private const val TAG : String = "SearchToolFragment"
     }
 
-    private var songPosition = -1
     private var dataSong: Song? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         LogUtil.d(TAG, "onCreate")
         super.onCreate(savedInstanceState)
         arguments?.let { args ->
-            songPosition = args.getInt(U2bKKConstants.SONG_LIST_POSITION, -1)
             dataSong = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 args.getParcelable(U2bKKConstants.SEARCHED_SONG, Song::class.java)
             } else args.getParcelable(U2bKKConstants.SEARCHED_SONG)
