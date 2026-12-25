@@ -462,15 +462,15 @@ open class SongListFragment : U2bKKBaseFragment(), RecyclerItemListener {
             addToFavoriteDatabase()
         }
         super.setClickListeners()
-        if (orderedFrom == U2bKKConstants.SINGER_ORDER) {
-            // Only for singer order
-            exitImageButton?.setOnClickListener {
+        exitImageButton?.setOnClickListener {
+            if (orderedFrom == U2bKKConstants.SINGER_ORDER) {
+                // Only for singer order
                 parentFragmentManager.setFragmentResult(
                     U2bKKConstants.RETURN_FROM_FRAGMENT,
                     Bundle.EMPTY
                 )
-                U2bKaOkUtil.returnToPrevious(activity)
             }
+            U2bKaOkUtil.returnToPrevious(activity)
         }
     }
 
