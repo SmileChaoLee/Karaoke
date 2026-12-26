@@ -17,6 +17,7 @@ import com.smile.karaoke.utilities.PermissionUtil
 import com.smile.u2bkaraoke.fragments.U2bKKBaseFragment
 import com.smile.u2bkaraoke.fragments.U2bKaOkFragment
 import com.smile.u2bkaraoke.interfaces.U2bKkFunc
+import com.smile.u2bkaraoke.u2bkaok_constants.U2bKKConstants
 import com.smile.u2bkaraoke.utilities.U2bKaOkUtil
 import com.smile.u2bplayer.fragments.U2bPlayFavFragment
 import com.smile.u2bplayer.fragments.U2bPlayFragment
@@ -30,6 +31,7 @@ abstract class U2bKkBaseActivity : BaseActivity(), U2bKkFunc {
     }
 
     private var u2bPFFragment: U2bPlayFavFragment? = null
+    private var tab0Fragment: androidx.fragment.app.Fragment? = null
     private val nFragment = U2bKaOkFragment()
     var u2bPlayerFragment = U2bPlayFragment()
     private var fmContainerId: Int = 0
@@ -72,37 +74,67 @@ abstract class U2bKkBaseActivity : BaseActivity(), U2bKkFunc {
     override fun setTabs(activity: FragmentActivity?, tabLayout: TabLayout, containerId: Int) {
         fmContainerId = containerId
         val tabText = arrayOf(getString(R.string.selectStr), getString(R.string.my_favorites))
-        val act = activity ?: return
         tabLayout.addOnTabSelectedListener(object : OnTabSelectedListener {
+            val logStr = "OnTabSelectedListener"
             override fun onTabSelected(tab: TabLayout.Tab?) {
                 tab?.let {
+                    val logStr2 = "onTabSelected"
                     when (it.position) {
                         0-> {
-                            LogUtil.d(TAG, "OnTabSelectedListener.onTabSelected.position = 0")
+                            LogUtil.d(TAG, "${logStr}.$logStr2.position = 0")
                             supportFragmentManager.apply {
                                 val curF = findFragmentById(fmContainerId)
-                                LogUtil.d(TAG, "OnTabSelectedListener.onTabSelected.position = 0.curF = $curF")
+                                LogUtil.d(TAG, "${logStr}.$logStr2.position = 0.curF = $curF")
                                 if (curF == null) {
-                                    U2bKaOkUtil.beginTransaction(this@apply,
-                                        fmContainerId, nFragment)
+                                    U2bKaOkUtil.beginTransaction(
+                                        fm = this@apply,
+                                        fragContainerId = fmContainerId,
+                                        nFragment = nFragment
+                                    )
                                 } else {
-                                    if (curF is U2bPlayFavFragment) {   // it might be always
-                                        U2bKaOkUtil.returnToPrevious(act)
+                                    val favF = findFragmentByTag(FAV_FRAGMENT_TAG)
+                                    if (favF != null && favF.isVisible) {
+                                        setFragmentResult(
+                                            U2bKKConstants.RETURN_FROM_FRAGMENT,
+                                            Bundle.EMPTY
+                                        )
+                                        beginTransaction().apply {
+                                            hide(favF)
+                                            val showF = tab0Fragment ?: nFragment
+                                            show(showF)
+                                            commit()
+                                        }
+                                        executePendingTransactions()
                                     }
                                 }
                             }
                         }
                         1-> {
-                            LogUtil.d(TAG, "OnTabSelectedListener.onTabSelected.position = 1")
+                            LogUtil.d(TAG, "${logStr}.$logStr2.position = 1")
                             val existing = supportFragmentManager
                                 .findFragmentByTag(FAV_FRAGMENT_TAG) as? U2bPlayFavFragment
-                            u2bPFFragment = existing ?: U2bPlayFavFragment()
-                            U2bKaOkUtil.beginTransaction(supportFragmentManager,
-                                fmContainerId, u2bPFFragment!!,
-                                FAV_FRAGMENT_TAG)
+                            LogUtil.d(TAG, "${logStr}.$logStr2.position 1.existing = $existing")
+                            val curF = supportFragmentManager.findFragmentById(fmContainerId)
+                            LogUtil.d(TAG, "${logStr}.$logStr2.position 1.curF = $curF")
+                            if (curF != null && curF !is U2bPlayFavFragment) {
+                                tab0Fragment = curF
+                            }
+                            supportFragmentManager.beginTransaction().apply {
+                                if (curF != null && curF !is U2bPlayFavFragment) {
+                                    hide(curF)
+                                }
+                                if (existing != null) {
+                                    show(existing)
+                                } else {
+                                    u2bPFFragment = U2bPlayFavFragment()
+                                    add(fmContainerId, u2bPFFragment!!, FAV_FRAGMENT_TAG)
+                                }
+                                commit()
+                            }
+                            supportFragmentManager.executePendingTransactions()
                         }
                         else->{
-                            LogUtil.d(TAG, "OnTabSelectedListener.onTabSelected.others")
+                            LogUtil.d(TAG, "${logStr}.$logStr2.others")
                         }
                     }
                 }

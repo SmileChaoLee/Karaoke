@@ -117,6 +117,15 @@ open class SongListFragment : U2bKKBaseFragment(), RecyclerItemListener {
         if (orderedFrom == U2bKKConstants.ALL_SONG_ORDER) {
             activityTitle = getString(R.string.allSongsString)
         }
+        parentFragmentManager.setFragmentResultListener(
+            U2bKKConstants.RETURN_FROM_FRAGMENT,
+            this
+        ) { _, _ ->
+            // Re-fetches using the existing pageNo, filterString, and spinner selections
+            // Back from favorite or SearchToolFragment for ToolSongListFragment
+            retrieveSongList()
+        }
+
         LogUtil.d(TAG, "onCreate.orderedFrom = $orderedFrom")
     }
 

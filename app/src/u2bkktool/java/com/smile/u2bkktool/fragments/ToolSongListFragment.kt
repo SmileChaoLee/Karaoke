@@ -53,13 +53,6 @@ class ToolSongListFragment: SongListFragment() {
         ) { result ->
             if (result.resultCode == Activity.RESULT_OK) retrieveSongList()
         }
-        parentFragmentManager.setFragmentResultListener(
-            U2bKKConstants.RETURN_FROM_FRAGMENT,
-            this
-        ) { _, _ ->
-            // Re-fetches using the existing pageNo, filterString, and spinner selections
-            retrieveSongList()
-        }
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {

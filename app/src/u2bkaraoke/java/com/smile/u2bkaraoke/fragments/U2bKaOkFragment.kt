@@ -113,13 +113,23 @@ class U2bKaOkFragment: U2bKKBaseFragment() {
                         putInt(U2bKKConstants.ORDERED_FROM, U2bKKConstants.ALL_SONG_ORDER)
                     }
                 }
-                U2bKaOkUtil.beginTransaction(fm, fragContainerId, nFragment)
+                U2bKaOkUtil.beginTransaction(
+                    fm = fm,
+                    fragContainerId = fragContainerId,
+                    nFragment = nFragment,
+                    currentFragment = this@U2bKaOkFragment
+                )
             }
         }
         singerOrderButton?.setOnClickListener {
             mFragManager?.let { fm ->
                 val nFragment = SingerListFragment()
-                U2bKaOkUtil.beginTransaction(fm, fragContainerId, nFragment)
+                U2bKaOkUtil.beginTransaction(
+                    fm = fm,
+                    fragContainerId = fragContainerId,
+                    nFragment = nFragment,
+                    currentFragment = this@U2bKaOkFragment
+                )
             }
         }
         newSongOrderButton?.setOnClickListener {
@@ -131,7 +141,12 @@ class U2bKaOkFragment: U2bKKBaseFragment() {
                         putString(U2bKKConstants.SONG_LIST_TITLE, listTitle)
                     }
                 }
-                U2bKaOkUtil.beginTransaction(fm, fragContainerId, nFragment)
+                U2bKaOkUtil.beginTransaction(
+                    fm = fm,
+                    fragContainerId = fragContainerId,
+                    nFragment = nFragment,
+                    currentFragment = this@U2bKaOkFragment
+                )
             }
         }
         hotSongOrderButton?.setOnClickListener {
@@ -143,7 +158,12 @@ class U2bKaOkFragment: U2bKKBaseFragment() {
                         putString(U2bKKConstants.SONG_LIST_TITLE, listTitle)
                     }
                 }
-                U2bKaOkUtil.beginTransaction(fm, fragContainerId, nFragment)
+                U2bKaOkUtil.beginTransaction(
+                    fm = fm,
+                    fragContainerId = fragContainerId,
+                    nFragment = nFragment,
+                    currentFragment = this@U2bKaOkFragment
+                )
             }
         }
         personalizedButton?.setOnClickListener {

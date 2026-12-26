@@ -25,9 +25,10 @@ object U2bKaOkUtil {
         LogUtil.d(TAG, "beginTransaction.fm.isStateSaved = ${fm.isStateSaved}")
         Handler(Looper.getMainLooper()).post {
             val fTag = fragmentTag ?: FRAGMENT_TAG
+            val curF = currentFragment ?: fm.findFragmentById(fragContainerId)
             fm.beginTransaction().apply {
-                if (currentFragment != null) {
-                    hide(currentFragment)
+                if (curF != null) {
+                    hide(curF)
                     add(fragContainerId, nFragment, fTag)
                 } else {
                     replace(fragContainerId, nFragment, fTag)
