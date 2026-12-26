@@ -119,19 +119,25 @@ abstract class U2bKkBaseActivity : BaseActivity(), U2bKkFunc {
                             if (curF != null && curF !is U2bPlayFavFragment) {
                                 tab0Fragment = curF
                             }
-                            supportFragmentManager.beginTransaction().apply {
-                                if (curF != null && curF !is U2bPlayFavFragment) {
-                                    hide(curF)
+                            supportFragmentManager.let { fm ->
+                                fm.beginTransaction().apply {
+                                    if (curF != null && curF !is U2bPlayFavFragment) {
+                                        hide(curF)
+                                    }
+                                    if (existing != null) {
+                                        fm.setFragmentResult(
+                                            U2bKKConstants.RETURN_FROM_FRAGMENT,
+                                            Bundle.EMPTY
+                                        )
+                                        show(existing)
+                                    } else {
+                                        u2bPFFragment = U2bPlayFavFragment()
+                                        add(fmContainerId, u2bPFFragment!!, FAV_FRAGMENT_TAG)
+                                    }
+                                    commit()
                                 }
-                                if (existing != null) {
-                                    show(existing)
-                                } else {
-                                    u2bPFFragment = U2bPlayFavFragment()
-                                    add(fmContainerId, u2bPFFragment!!, FAV_FRAGMENT_TAG)
-                                }
-                                commit()
+                                fm.executePendingTransactions()
                             }
-                            supportFragmentManager.executePendingTransactions()
                         }
                         else->{
                             LogUtil.d(TAG, "${logStr}.$logStr2.others")
