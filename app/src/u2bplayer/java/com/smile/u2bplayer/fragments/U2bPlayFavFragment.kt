@@ -1,7 +1,6 @@
 package com.smile.u2bplayer.fragments
 
 import android.graphics.Bitmap
-import android.os.Bundle
 import android.view.View
 import com.smile.karaoke.fragments.ComFavFragment
 import com.smile.karaoke.models.SongInfo
@@ -15,12 +14,14 @@ class U2bPlayFavFragment : ComFavFragment() {
         private const val TAG: String = "U2bPFFragment"
     }
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        LogUtil.d(TAG, "onCreate")
-        super.onCreate(savedInstanceState)
+    // overriding the methods of ComFavFragment
+    override fun setClickListeners() {
+        exitImageButton?.apply {
+            visibility = View.INVISIBLE
+            isEnabled = false
+        }
     }
 
-    // overriding the methods of ComFavFragment
     override fun decoderButtonVisibility(): Int {
         return View.GONE
     }
