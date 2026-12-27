@@ -79,6 +79,14 @@ abstract class ComFavFragment : ItemsBaseFragment(),
         LogUtil.d(TAG, "onCreate")
         super.onCreate(savedInstanceState)
 
+        parentFragmentManager.setFragmentResultListener(
+            CommonConstants.SELECT_TO_FAVORITES,
+            this
+        ) { _, _ ->
+            // do nothing for now
+            LogUtil.d(TAG, "onCreate.setFragmentResultListener")
+        }
+
         activity?.let {
             if (it is PlayMyFavorites) playMyFavorites = it
             LogUtil.d(TAG, "onCreate.playMyFavorites = $playMyFavorites")

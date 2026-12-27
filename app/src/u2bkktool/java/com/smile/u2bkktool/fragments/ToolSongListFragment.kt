@@ -24,7 +24,6 @@ import com.smile.u2bkaraoke.model.Song
 import com.smile.u2bkaraoke.model.SongList
 import com.smile.u2bkktool.adapters.ToolSongListAdapter
 import com.smile.u2bkaraoke.u2bkaok_constants.U2bKKConstants
-import com.smile.u2bkktool.U2bKTPlayActivity
 import com.smile.u2bkktool.EditSongActivity
 import com.smile.u2bkktool.retrofit.U2bKkToolRestApiSync
 import com.smile.u2bplayer.utilities.U2bPlayerUtil

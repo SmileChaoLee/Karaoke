@@ -29,6 +29,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.smile.karaoke.R
+import com.smile.karaoke.constants.CommonConstants
 import com.smile.karaoke.interfaces.RecyclerItemListener
 import com.smile.karaoke.models.MySingleton
 import com.smile.karaoke.models.SongInfo
@@ -118,11 +119,12 @@ open class SongListFragment : U2bKKBaseFragment(), RecyclerItemListener {
             activityTitle = getString(R.string.allSongsString)
         }
         parentFragmentManager.setFragmentResultListener(
-            U2bKKConstants.RETURN_FROM_FRAGMENT,
+            CommonConstants.RETURN_FROM_FRAGMENT,
             this
         ) { _, _ ->
             // Re-fetches using the existing pageNo, filterString, and spinner selections
             // Back from favorite or SearchToolFragment for ToolSongListFragment
+            LogUtil.d(TAG, "onCreate.setFragmentResultListener")
             retrieveSongList()
         }
 
@@ -475,7 +477,7 @@ open class SongListFragment : U2bKKBaseFragment(), RecyclerItemListener {
             if (orderedFrom == U2bKKConstants.SINGER_ORDER) {
                 // Only for singer order
                 parentFragmentManager.setFragmentResult(
-                    U2bKKConstants.RETURN_FROM_FRAGMENT,
+                    CommonConstants.RETURN_FROM_FRAGMENT,
                     Bundle.EMPTY
                 )
             }

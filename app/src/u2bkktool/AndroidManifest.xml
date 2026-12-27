@@ -26,12 +26,6 @@
         </activity>
 
         <activity
-            android:name="com.smile.u2bkktool.U2bKTPlayActivity"
-            android:configChanges="keyboardHidden|orientation|screenSize"
-            android:exported="false">
-        </activity>
-
-        <activity
             android:name="com.smile.u2bkktool.EditSongActivity"
             android:exported="false" />
 

@@ -17,7 +17,6 @@ import com.smile.karaoke.utilities.PermissionUtil
 import com.smile.u2bkaraoke.fragments.U2bKKBaseFragment
 import com.smile.u2bkaraoke.fragments.U2bKaOkFragment
 import com.smile.u2bkaraoke.interfaces.U2bKkFunc
-import com.smile.u2bkaraoke.u2bkaok_constants.U2bKKConstants
 import com.smile.u2bkaraoke.utilities.U2bKaOkUtil
 import com.smile.u2bplayer.fragments.U2bPlayFavFragment
 import com.smile.u2bplayer.fragments.U2bPlayFragment
@@ -30,9 +29,9 @@ abstract class U2bKkBaseActivity : BaseActivity(), U2bKkFunc {
         private const val FAV_FRAGMENT_TAG = "U2bPlayFavFragmentTag"
     }
 
-    private var u2bPFFragment: U2bPlayFavFragment? = null
     private var tab0Fragment: androidx.fragment.app.Fragment? = null
     private val nFragment = U2bKaOkFragment()
+    private val u2bPFFragment = U2bPlayFavFragment()
     var u2bPlayerFragment = U2bPlayFragment()
     private var fmContainerId: Int = 0
 
@@ -81,10 +80,10 @@ abstract class U2bKkBaseActivity : BaseActivity(), U2bKkFunc {
                     val logStr2 = "onTabSelected"
                     when (it.position) {
                         0-> {
-                            LogUtil.d(TAG, "${logStr}.$logStr2.position = 0")
+                            LogUtil.d(TAG, "$logStr.$logStr2.position = 0")
                             supportFragmentManager.apply {
                                 val curF = findFragmentById(fmContainerId)
-                                LogUtil.d(TAG, "${logStr}.$logStr2.position = 0.curF = $curF")
+                                LogUtil.d(TAG, "$logStr.$logStr2.position = 0.curF = $curF")
                                 if (curF == null) {
                                     U2bKaOkUtil.beginTransaction(
                                         fm = this@apply,
@@ -94,8 +93,9 @@ abstract class U2bKkBaseActivity : BaseActivity(), U2bKkFunc {
                                 } else {
                                     val favF = findFragmentByTag(FAV_FRAGMENT_TAG)
                                     if (favF != null && favF.isVisible) {
+                                        LogUtil.d(TAG, "$logStr.$logStr2.position 0.setFragmentResult.RETURN_FROM_FRAGMENT")
                                         setFragmentResult(
-                                            U2bKKConstants.RETURN_FROM_FRAGMENT,
+                                            CommonConstants.RETURN_FROM_FRAGMENT,
                                             Bundle.EMPTY
                                         )
                                         beginTransaction().apply {
@@ -110,12 +110,12 @@ abstract class U2bKkBaseActivity : BaseActivity(), U2bKkFunc {
                             }
                         }
                         1-> {
-                            LogUtil.d(TAG, "${logStr}.$logStr2.position = 1")
+                            LogUtil.d(TAG, "$logStr.$logStr2.position = 1")
                             val existing = supportFragmentManager
                                 .findFragmentByTag(FAV_FRAGMENT_TAG) as? U2bPlayFavFragment
-                            LogUtil.d(TAG, "${logStr}.$logStr2.position 1.existing = $existing")
+                            LogUtil.d(TAG, "$logStr.$logStr2.position 1.existing = $existing")
                             val curF = supportFragmentManager.findFragmentById(fmContainerId)
-                            LogUtil.d(TAG, "${logStr}.$logStr2.position 1.curF = $curF")
+                            LogUtil.d(TAG, "$logStr.$logStr2.position 1.curF = $curF")
                             if (curF != null && curF !is U2bPlayFavFragment) {
                                 tab0Fragment = curF
                             }
@@ -125,14 +125,14 @@ abstract class U2bKkBaseActivity : BaseActivity(), U2bKkFunc {
                                         hide(curF)
                                     }
                                     if (existing != null) {
+                                        LogUtil.d(TAG, "$logStr.$logStr2.position 1.setFragmentResult.SELECT_TO_FAVORITES")
                                         fm.setFragmentResult(
-                                            U2bKKConstants.RETURN_FROM_FRAGMENT,
+                                            CommonConstants.SELECT_TO_FAVORITES,
                                             Bundle.EMPTY
                                         )
                                         show(existing)
                                     } else {
-                                        u2bPFFragment = U2bPlayFavFragment()
-                                        add(fmContainerId, u2bPFFragment!!, FAV_FRAGMENT_TAG)
+                                        add(fmContainerId, u2bPFFragment, FAV_FRAGMENT_TAG)
                                     }
                                     commit()
                                 }
@@ -140,7 +140,7 @@ abstract class U2bKkBaseActivity : BaseActivity(), U2bKkFunc {
                             }
                         }
                         else->{
-                            LogUtil.d(TAG, "${logStr}.$logStr2.others")
+                            LogUtil.d(TAG, "$logStr.$logStr2.others")
                         }
                     }
                 }
@@ -197,15 +197,16 @@ abstract class U2bKkBaseActivity : BaseActivity(), U2bKkFunc {
     }
 
     override fun becomeVisible(tabLayout: TabLayout) {
+        val logStr = "becomeVisible"
         val index = tabLayout.selectedTabPosition
-        LogUtil.d(TAG, "becomeVisible.index = $index")
-        LogUtil.d(TAG, "becomeVisible.currentFocus = $currentFocus")
+        LogUtil.d(TAG, "$logStr.index = $index")
+        LogUtil.d(TAG, "$logStr.currentFocus = $currentFocus")
         val delayTime = CommonConstants.POST_DELAY_TIME
         val tabView = tabLayout.getTabAt(index)?.view
         tabView?.let { tab ->
             when (index) {
                 0 -> {
-                    LogUtil.d(TAG, "becomeVisible.index.0")
+                    LogUtil.d(TAG, "$logStr.index.0")
                     supportFragmentManager.findFragmentById(fmContainerId)?.let { curF ->
                         val exitButton: ImageButton? = when (curF) {
                             is U2bKKBaseFragment -> {
@@ -224,9 +225,9 @@ abstract class U2bKkBaseActivity : BaseActivity(), U2bKkFunc {
                     }
                 }
                 1 -> {
-                    LogUtil.d(TAG, "becomeVisible.index.1")
+                    LogUtil.d(TAG, "$logStr.index.1")
                     tab.postDelayed({
-                        u2bPFFragment?.showVideoButton?.requestFocus()
+                        u2bPFFragment.showVideoButton?.requestFocus()
                     }, delayTime)
                 }
             }

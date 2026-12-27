@@ -15,6 +15,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.smile.karaoke.R
+import com.smile.karaoke.constants.CommonConstants
 import com.smile.karaoke.interfaces.RecyclerItemListener
 import com.smile.karaoke.utilities.LogUtil
 import com.smile.smilelibraries.utilities.ScreenUtil
@@ -63,7 +64,7 @@ class SingerListFragment : U2bKKBaseFragment(), RecyclerItemListener {
             LogUtil.d(TAG, "onCreate.u2bKkFunc = $mU2bKkFunc")
         }
         parentFragmentManager.setFragmentResultListener(
-            U2bKKConstants.RETURN_FROM_FRAGMENT,
+            CommonConstants.RETURN_FROM_FRAGMENT,
             this
         ) { _, _ ->
             // Re-fetches using the existing pageNo, filterString, and spinner selections
