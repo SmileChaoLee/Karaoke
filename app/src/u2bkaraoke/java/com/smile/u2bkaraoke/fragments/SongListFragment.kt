@@ -118,14 +118,14 @@ open class SongListFragment : U2bKKBaseFragment(), RecyclerItemListener {
         if (orderedFrom == U2bKKConstants.ALL_SONG_ORDER) {
             activityTitle = getString(R.string.allSongsString)
         }
-        parentFragmentManager.setFragmentResultListener(
-            CommonConstants.RETURN_FROM_FRAGMENT,
-            this
-        ) { _, _ ->
-            // Re-fetches using the existing pageNo, filterString, and spinner selections
-            // Back from favorite or SearchToolFragment for ToolSongListFragment
-            LogUtil.d(TAG, "onCreate.setFragmentResultListener")
-            retrieveSongList()
+        listOf(
+            CommonConstants.BACK_FROM_FAVORITES,
+            U2bKKConstants.SEARCH_YT_TO_SONG
+        ).forEach { key ->
+            parentFragmentManager.setFragmentResultListener(key, this) { requestKey, _ ->
+                LogUtil.d(TAG, "onCreate.setFragmentResultListener.$requestKey")
+                retrieveSongList()
+            }
         }
 
         LogUtil.d(TAG, "onCreate.orderedFrom = $orderedFrom")
@@ -476,8 +476,9 @@ open class SongListFragment : U2bKKBaseFragment(), RecyclerItemListener {
         exitImageButton?.setOnClickListener {
             if (orderedFrom == U2bKKConstants.SINGER_ORDER) {
                 // Only for singer order
+                LogUtil.d(TAG, "setClickListeners.setFragmentResult.SONG_TO_SINGER")
                 parentFragmentManager.setFragmentResult(
-                    CommonConstants.RETURN_FROM_FRAGMENT,
+                    U2bKKConstants.SONG_TO_SINGER,
                     Bundle.EMPTY
                 )
             }

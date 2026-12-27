@@ -9,8 +9,10 @@ import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayout.OnTabSelectedListener
 import com.smile.karaoke.BaseActivity
 import com.smile.karaoke.R
+import com.smile.karaoke.constants.CommonConstants
 import com.smile.karaoke.utilities.LogUtil
 import com.smile.karaoke.utilities.PermissionUtil
+import com.smile.u2bkaraoke.utilities.U2bKaOkUtil
 import com.smile.u2bplayer.fragments.SearchYTFragment
 import com.smile.u2bplayer.fragments.U2bPlayFavFragment
 import com.smile.u2bplayer.fragments.U2bPlayFragment
@@ -21,11 +23,12 @@ abstract class U2bBaseActivity : BaseActivity() {
 
     companion object {
         private var TAG : String = "U2bBaseActivity"
-        private const val SEARCH_FRAGMENT_TAG : String = "SEARCH_VIDEOS"
-        private const val U2B_FAV_FRAGMENT_TAG : String = "U2B_FAVORITE"
+        private const val SEARCH_FRAGMENT_TAG : String = "SearchVideos"
+        private const val U2B_FAV_FRAGMENT_TAG : String = "U2bSearchFavorites"
     }
     abstract fun getSearchFragment(): SearchYTFragment
 
+    private var tab0Fragment: androidx.fragment.app.Fragment? = null
     private lateinit var searchFragment: SearchYTFragment
     private val u2bPFFragment = U2bPlayFavFragment()
 
@@ -56,27 +59,75 @@ abstract class U2bBaseActivity : BaseActivity() {
 
     override fun setTabs(activity: FragmentActivity?, tabLayout: TabLayout, containerId: Int) {
         val tabText = arrayOf(getString(R.string.search_videos), getString(R.string.my_favorites))
-        val act = activity ?: return
         tabLayout.addOnTabSelectedListener(object : OnTabSelectedListener {
+            val logStr = "OnTabSelectedListener"
             override fun onTabSelected(tab: TabLayout.Tab?) {
+                val logStr2 = "onTabSelected"
                 tab?.let {
                     when (it.position) {
                         0-> {
-                            LogUtil.d(TAG, "OnTabSelectedListener.onTabSelected.position = 0")
-                            act.supportFragmentManager.beginTransaction().apply {
-                                replace(containerId, searchFragment, SEARCH_FRAGMENT_TAG)
-                                commit()
+                            LogUtil.d(TAG, "$logStr.$logStr2.position = 0")
+                            supportFragmentManager.apply {
+                                val curF = findFragmentById(containerId)
+                                LogUtil.d(TAG, "$logStr.$logStr2.position = 0.curF = $curF")
+                                if (curF == null) {
+                                    U2bKaOkUtil.beginTransaction(
+                                        fm = this@apply,
+                                        fragContainerId = containerId,
+                                        nFragment = searchFragment,
+                                        fragmentTag = SEARCH_FRAGMENT_TAG
+                                    )
+                                } else {
+                                    val favF = findFragmentByTag(U2B_FAV_FRAGMENT_TAG)
+                                    if (favF != null && favF.isVisible) {
+                                        LogUtil.d(TAG, "$logStr.$logStr2.position 0.setFragmentResult.BACK_FROM_FAVORITES")
+                                        setFragmentResult(
+                                            CommonConstants.BACK_FROM_FAVORITES,
+                                            Bundle.EMPTY
+                                        )
+                                        beginTransaction().apply {
+                                            hide(favF)
+                                            val showF = tab0Fragment ?: searchFragment
+                                            show(showF)
+                                            commit()
+                                        }
+                                        executePendingTransactions()
+                                    }
+                                }
                             }
                         }
                         1-> {
-                            LogUtil.d(TAG, "OnTabSelectedListener.onTabSelected.position = 1")
-                            act.supportFragmentManager.beginTransaction().apply {
-                                replace(containerId, u2bPFFragment, U2B_FAV_FRAGMENT_TAG)
-                                commit()
+                            LogUtil.d(TAG, "$logStr.$logStr2.position = 1")
+                            val existing = supportFragmentManager
+                                .findFragmentByTag(U2B_FAV_FRAGMENT_TAG) as? U2bPlayFavFragment
+                            LogUtil.d(TAG, "$logStr.$logStr2.position 1.existing = $existing")
+                            val curF = supportFragmentManager.findFragmentById(containerId)
+                            LogUtil.d(TAG, "$logStr.$logStr2.position 1.curF = $curF")
+                            if (curF != null && curF !is U2bPlayFavFragment) {
+                                tab0Fragment = curF
+                            }
+                            supportFragmentManager.let { fm ->
+                                fm.beginTransaction().apply {
+                                    if (curF != null && curF !is U2bPlayFavFragment) {
+                                        hide(curF)
+                                    }
+                                    if (existing != null) {
+                                        LogUtil.d(TAG, "$logStr.$logStr2.position 1.setFragmentResult.SELECT_TO_FAVORITES")
+                                        fm.setFragmentResult(
+                                            CommonConstants.SELECT_TO_FAVORITES,
+                                            Bundle.EMPTY
+                                        )
+                                        show(existing)
+                                    } else {
+                                        add(containerId, u2bPFFragment, U2B_FAV_FRAGMENT_TAG)
+                                    }
+                                    commit()
+                                }
+                                fm.executePendingTransactions()
                             }
                         }
                         else->{
-                            LogUtil.d(TAG, "OnTabSelectedListener.onTabSelected.others")
+                            LogUtil.d(TAG, "$logStr.$logStr2.others")
                         }
                     }
                 }
@@ -103,21 +154,22 @@ abstract class U2bBaseActivity : BaseActivity() {
     }
 
     override fun becomeVisible(tabLayout: TabLayout) {
+        val logStr = "becomeVisible"
         val index = tabLayout.selectedTabPosition
-        LogUtil.d(TAG, "becomeVisible.index = $index")
-        LogUtil.d(TAG, "becomeVisible.currentFocus = $currentFocus")
+        LogUtil.d(TAG, "$logStr.index = $index")
+        LogUtil.d(TAG, "$logStr.currentFocus = $currentFocus")
         val delayTime = 600L
         val tabView = tabLayout.getTabAt(index)?.view
         tabView?.let { tab ->
             when (index) {
                 0 -> {
-                    LogUtil.d(TAG, "becomeVisible.index.0")
+                    LogUtil.d(TAG, "$logStr.index.0")
                     tab.postDelayed({
                         searchFragment.showVideoButton?.requestFocus()
                     }, delayTime)
                 }
                 1 -> {
-                    LogUtil.d(TAG, "becomeVisible.index.1")
+                    LogUtil.d(TAG, "$logStr.index.1")
                     tab.postDelayed( {
                         u2bPFFragment.showVideoButton?.requestFocus()
                     }, delayTime)

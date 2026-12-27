@@ -6,7 +6,6 @@ import android.view.View
 import android.widget.Toast
 import androidx.lifecycle.lifecycleScope
 import com.smile.karaoke.R
-import com.smile.karaoke.constants.CommonConstants
 import com.smile.karaoke.models.SongInfo
 import com.smile.karaoke.utilities.LogUtil
 import com.smile.smilelibraries.utilities.ScreenUtil
@@ -99,9 +98,9 @@ class SearchToolFragment : SearchYTFragment() {
     override fun setClickListeners() {
         super.setClickListeners()
         exitImageButton?.setOnClickListener {
-            LogUtil.d(TAG, "setClickListeners.setFragmentResult")
+            LogUtil.d(TAG, "setClickListeners.setFragmentResult.SEARCH_YT_TO_SONG")
             parentFragmentManager.setFragmentResult(
-                CommonConstants.RETURN_FROM_FRAGMENT,
+                U2bKKConstants.SEARCH_YT_TO_SONG,
                 Bundle.EMPTY
             )
             U2bKaOkUtil.returnToPrevious(activity)

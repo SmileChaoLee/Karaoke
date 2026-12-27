@@ -63,12 +63,14 @@ class SingerListFragment : U2bKKBaseFragment(), RecyclerItemListener {
             if (it is U2bKkFunc) mU2bKkFunc = it
             LogUtil.d(TAG, "onCreate.u2bKkFunc = $mU2bKkFunc")
         }
-        parentFragmentManager.setFragmentResultListener(
-            CommonConstants.RETURN_FROM_FRAGMENT,
-            this
-        ) { _, _ ->
-            // Re-fetches using the existing pageNo, filterString, and spinner selections
-            retrieveSingerList()
+        listOf(
+            CommonConstants.BACK_FROM_FAVORITES,
+            U2bKKConstants.SONG_TO_SINGER,
+        ).forEach { key ->
+            parentFragmentManager.setFragmentResultListener(key, this) { requestKey, _ ->
+                LogUtil.d(TAG, "onCreate.setFragmentResultListener.$requestKey")
+                retrieveSingerList()
+            }
         }
     }
 

@@ -93,12 +93,14 @@ abstract class U2bKkBaseActivity : BaseActivity(), U2bKkFunc {
                                 } else {
                                     val favF = findFragmentByTag(FAV_FRAGMENT_TAG)
                                     if (favF != null && favF.isVisible) {
-                                        LogUtil.d(TAG, "$logStr.$logStr2.position 0.setFragmentResult.RETURN_FROM_FRAGMENT")
+                                        LogUtil.d(TAG, "$logStr.$logStr2.position 0.setFragmentResult.BACK_FROM_FAVORITES")
                                         setFragmentResult(
-                                            CommonConstants.RETURN_FROM_FRAGMENT,
+                                            CommonConstants.BACK_FROM_FAVORITES,
                                             Bundle.EMPTY
                                         )
                                         beginTransaction().apply {
+                                            LogUtil.d(TAG, "$logStr.$logStr2.position 0.tab0Fragment = $tab0Fragment")
+                                            LogUtil.d(TAG, "$logStr.$logStr2.position 0.nFragment = $nFragment")
                                             hide(favF)
                                             val showF = tab0Fragment ?: nFragment
                                             show(showF)

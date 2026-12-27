@@ -64,12 +64,6 @@
             android:exported="false">
         </activity>
 
-        <activity
-            android:name="com.smile.u2bplayer.U2bActivityAlone"
-            android:configChanges="keyboardHidden|orientation|screenSize"
-            android:exported="false">
-        </activity>
-
         <service
             android:name="com.smile.karaokeplayer.services.ExoPlayService"
             android:exported="false" />

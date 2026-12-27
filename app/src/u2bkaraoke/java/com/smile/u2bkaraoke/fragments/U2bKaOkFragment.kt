@@ -8,6 +8,7 @@ import android.view.ViewGroup
 import android.widget.Button
 import androidx.core.view.isVisible
 import com.smile.karaoke.R
+import com.smile.karaoke.constants.CommonConstants
 import com.smile.karaoke.utilities.LogUtil
 import com.smile.smilelibraries.utilities.ScreenUtil
 import com.smile.u2bkaraoke.interfaces.U2bKkFunc
@@ -30,6 +31,13 @@ class U2bKaOkFragment: U2bKKBaseFragment() {
     override fun onCreate(savedInstanceState: Bundle?) {
         LogUtil.d(TAG, "onCreate")
         super.onCreate(savedInstanceState)
+        parentFragmentManager.setFragmentResultListener(
+            CommonConstants.BACK_FROM_FAVORITES,
+            this
+        ) { _, _ ->
+            // Re-fetches using the existing pageNo, filterString, and spinner selections
+            LogUtil.d(TAG, "onCreate.setFragmentResultListener.BACK_FROM_FAVORITES")
+        }
         activity?.let {
             if (it is U2bKkFunc) mU2bKkFunc = it
             LogUtil.d(TAG, "onCreate.u2bKkFunc = $mU2bKkFunc")

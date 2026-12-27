@@ -17,6 +17,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.RecyclerView
 import com.smile.karaoke.R
 import com.smile.karaoke.adapters.MyLayoutManager
+import com.smile.karaoke.constants.CommonConstants
 import com.smile.karaoke.fragments.ItemsBaseFragment
 import com.smile.karaoke.interfaces.RecyclerItemListener
 import com.smile.karaoke.models.MySingleton
@@ -62,7 +63,13 @@ open class SearchYTFragment : ItemsBaseFragment(), RecyclerItemListener {
     override fun onCreate(savedInstanceState: Bundle?) {
         LogUtil.d(TAG, "onCreate")
         super.onCreate(savedInstanceState)
-        // U2bSingleton.videos.clear() moved to U2bPlayerActivity
+        parentFragmentManager.setFragmentResultListener(
+            CommonConstants.BACK_FROM_FAVORITES,
+            this
+        ) { _, _ ->
+            // Re-fetches using the existing pageNo, filterString, and spinner selections
+            LogUtil.d(TAG, "onCreate.setFragmentResultListener.BACK_FROM_FAVORITES")
+        }
     }
 
     override fun onCreateView(

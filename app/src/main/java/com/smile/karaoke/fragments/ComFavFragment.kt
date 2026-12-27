@@ -84,7 +84,7 @@ abstract class ComFavFragment : ItemsBaseFragment(),
             this
         ) { _, _ ->
             // do nothing for now
-            LogUtil.d(TAG, "onCreate.setFragmentResultListener")
+            LogUtil.d(TAG, "onCreate.setFragmentResultListener.SELECT_TO_FAVORITES")
         }
 
         activity?.let {
