@@ -11,7 +11,7 @@ import com.smile.karaoke.utilities.LogUtil
 import com.smile.smilelibraries.utilities.ScreenUtil
 import com.smile.u2bkaraoke.model.Song
 import com.smile.u2bkaraoke.u2bkaok_constants.U2bKKConstants
-import com.smile.u2bkaraoke.utilities.U2bKaOkUtil
+import com.smile.karaoke.utilities.FragmentUtil
 import com.smile.u2bkktool.utilities.U2bKkToUtil
 import com.smile.u2bplayer.fragments.SearchYTFragment
 import com.smile.u2bplayer.models.U2bSingleton
@@ -103,7 +103,7 @@ class SearchToolFragment : SearchYTFragment() {
                 U2bKKConstants.SEARCH_YT_TO_SONG,
                 Bundle.EMPTY
             )
-            U2bKaOkUtil.returnToPrevious(activity)
+            FragmentUtil.returnToPrevious(activity)
         }
     }
 }

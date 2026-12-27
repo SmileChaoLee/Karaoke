@@ -17,7 +17,7 @@ import com.smile.karaoke.utilities.PermissionUtil
 import com.smile.u2bkaraoke.fragments.U2bKKBaseFragment
 import com.smile.u2bkaraoke.fragments.U2bKaOkFragment
 import com.smile.u2bkaraoke.interfaces.U2bKkFunc
-import com.smile.u2bkaraoke.utilities.U2bKaOkUtil
+import com.smile.karaoke.utilities.FragmentUtil
 import com.smile.u2bplayer.fragments.U2bPlayFavFragment
 import com.smile.u2bplayer.fragments.U2bPlayFragment
 
@@ -85,7 +85,7 @@ abstract class U2bKkBaseActivity : BaseActivity(), U2bKkFunc {
                                 val curF = findFragmentById(fmContainerId)
                                 LogUtil.d(TAG, "$logStr.$logStr2.position = 0.curF = $curF")
                                 if (curF == null) {
-                                    U2bKaOkUtil.beginTransaction(
+                                    FragmentUtil.beginTransaction(
                                         fm = this@apply,
                                         fragContainerId = fmContainerId,
                                         nFragment = nFragment

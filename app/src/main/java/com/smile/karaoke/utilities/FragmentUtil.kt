@@ -1,16 +1,15 @@
-package com.smile.u2bkaraoke.utilities
+package com.smile.karaoke.utilities
 
 import android.os.Handler
 import android.os.Looper
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentActivity
 import androidx.fragment.app.FragmentManager
-import com.smile.karaoke.utilities.LogUtil
 
-object U2bKaOkUtil {
+object FragmentUtil {
 
-    private const val TAG = "U2bKaOkUtil"
-    const val FRAGMENT_TAG = "U2bFragmentTag"
+    private const val TAG = "FragmentUtil"
+    const val FRAGMENT_TAG = "UtilFragmentTag"
 
     fun returnToPrevious(activity: FragmentActivity?) {
         activity?.supportFragmentManager?.popBackStack()

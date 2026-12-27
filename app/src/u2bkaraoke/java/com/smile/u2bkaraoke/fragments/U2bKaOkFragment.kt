@@ -13,7 +13,7 @@ import com.smile.karaoke.utilities.LogUtil
 import com.smile.smilelibraries.utilities.ScreenUtil
 import com.smile.u2bkaraoke.interfaces.U2bKkFunc
 import com.smile.u2bkaraoke.u2bkaok_constants.U2bKKConstants
-import com.smile.u2bkaraoke.utilities.U2bKaOkUtil
+import com.smile.karaoke.utilities.FragmentUtil
 
 class U2bKaOkFragment: U2bKKBaseFragment() {
 
@@ -121,7 +121,7 @@ class U2bKaOkFragment: U2bKKBaseFragment() {
                         putInt(U2bKKConstants.ORDERED_FROM, U2bKKConstants.ALL_SONG_ORDER)
                     }
                 }
-                U2bKaOkUtil.beginTransaction(
+                FragmentUtil.beginTransaction(
                     fm = fm,
                     fragContainerId = fragContainerId,
                     nFragment = nFragment,
@@ -132,7 +132,7 @@ class U2bKaOkFragment: U2bKKBaseFragment() {
         singerOrderButton?.setOnClickListener {
             mFragManager?.let { fm ->
                 val nFragment = SingerListFragment()
-                U2bKaOkUtil.beginTransaction(
+                FragmentUtil.beginTransaction(
                     fm = fm,
                     fragContainerId = fragContainerId,
                     nFragment = nFragment,
@@ -149,7 +149,7 @@ class U2bKaOkFragment: U2bKKBaseFragment() {
                         putString(U2bKKConstants.SONG_LIST_TITLE, listTitle)
                     }
                 }
-                U2bKaOkUtil.beginTransaction(
+                FragmentUtil.beginTransaction(
                     fm = fm,
                     fragContainerId = fragContainerId,
                     nFragment = nFragment,
@@ -166,7 +166,7 @@ class U2bKaOkFragment: U2bKKBaseFragment() {
                         putString(U2bKKConstants.SONG_LIST_TITLE, listTitle)
                     }
                 }
-                U2bKaOkUtil.beginTransaction(
+                FragmentUtil.beginTransaction(
                     fm = fm,
                     fragContainerId = fragContainerId,
                     nFragment = nFragment,

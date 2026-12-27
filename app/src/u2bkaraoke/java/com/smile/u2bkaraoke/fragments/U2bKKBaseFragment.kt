@@ -15,7 +15,7 @@ import com.smile.karaoke.R
 import com.smile.karaoke.interfaces.PlaySongs
 import com.smile.karaoke.utilities.LogUtil
 import com.smile.smilelibraries.utilities.ScreenUtil
-import com.smile.u2bkaraoke.utilities.U2bKaOkUtil
+import com.smile.karaoke.utilities.FragmentUtil
 
 abstract class U2bKKBaseFragment : Fragment() {
 
@@ -112,7 +112,7 @@ abstract class U2bKKBaseFragment : Fragment() {
             }
         }
         exitImageButton?.setOnClickListener {
-            U2bKaOkUtil.returnToPrevious(activity)
+            FragmentUtil.returnToPrevious(activity)
         }
     }
 

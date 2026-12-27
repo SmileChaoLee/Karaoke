@@ -25,7 +25,7 @@ import com.smile.u2bkaraoke.model.SingerList
 import com.smile.u2bkaraoke.adapters.SingerListAdapter
 import com.smile.u2bkaraoke.interfaces.U2bKkFunc
 import com.smile.u2bkaraoke.retrofit.U2bKkRestApiSync
-import com.smile.u2bkaraoke.utilities.U2bKaOkUtil
+import com.smile.karaoke.utilities.FragmentUtil
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -191,7 +191,7 @@ class SingerListFragment : U2bKKBaseFragment(), RecyclerItemListener {
                     putParcelable(U2bKKConstants.SINGER_PARCELABLE, singer)
                 }
             }
-            U2bKaOkUtil.beginTransaction(
+            FragmentUtil.beginTransaction(
                 fm = fragManager,
                 fragContainerId = fragContainerId,
                 nFragment = nFragment,

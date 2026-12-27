@@ -12,7 +12,7 @@ import com.smile.karaoke.R
 import com.smile.karaoke.constants.CommonConstants
 import com.smile.karaoke.utilities.LogUtil
 import com.smile.karaoke.utilities.PermissionUtil
-import com.smile.u2bkaraoke.utilities.U2bKaOkUtil
+import com.smile.karaoke.utilities.FragmentUtil
 import com.smile.u2bplayer.fragments.SearchYTFragment
 import com.smile.u2bplayer.fragments.U2bPlayFavFragment
 import com.smile.u2bplayer.fragments.U2bPlayFragment
@@ -71,7 +71,7 @@ abstract class U2bBaseActivity : BaseActivity() {
                                 val curF = findFragmentById(containerId)
                                 LogUtil.d(TAG, "$logStr.$logStr2.position = 0.curF = $curF")
                                 if (curF == null) {
-                                    U2bKaOkUtil.beginTransaction(
+                                    FragmentUtil.beginTransaction(
                                         fm = this@apply,
                                         fragContainerId = containerId,
                                         nFragment = searchFragment,

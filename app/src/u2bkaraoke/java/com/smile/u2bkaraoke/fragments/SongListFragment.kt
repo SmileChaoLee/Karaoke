@@ -44,7 +44,7 @@ import com.smile.u2bkaraoke.model.SongList
 import com.smile.u2bkaraoke.adapters.SongListAdapter
 import com.smile.u2bkaraoke.model.Song
 import com.smile.u2bkaraoke.retrofit.U2bKkRestApiSync
-import com.smile.u2bkaraoke.utilities.U2bKaOkUtil
+import com.smile.karaoke.utilities.FragmentUtil
 import com.smile.u2bplayer.u2bplay_constants.U2bPlayConstants
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -482,7 +482,7 @@ open class SongListFragment : U2bKKBaseFragment(), RecyclerItemListener {
                     Bundle.EMPTY
                 )
             }
-            U2bKaOkUtil.returnToPrevious(activity)
+            FragmentUtil.returnToPrevious(activity)
         }
     }
 

@@ -34,7 +34,7 @@ import androidx.core.view.isNotEmpty
 import androidx.core.graphics.drawable.toDrawable
 import com.smile.karaoke.BuildConfig
 import com.smile.smilelibraries.utilities.ScreenUtil
-import com.smile.u2bkaraoke.utilities.U2bKaOkUtil
+import com.smile.karaoke.utilities.FragmentUtil
 import com.smile.u2bplayer.u2bplay_constants.PrivateConstants
 
 class ToolSongListFragment: SongListFragment() {
@@ -138,7 +138,7 @@ class ToolSongListFragment: SongListFragment() {
                     }
                 }
             }
-            U2bKaOkUtil.beginTransaction(
+            FragmentUtil.beginTransaction(
                 fm = parentFragmentManager,
                 fragContainerId = fragContainerId,
                 nFragment = searchToolFragment,
