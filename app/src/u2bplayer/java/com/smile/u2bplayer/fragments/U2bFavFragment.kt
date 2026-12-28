@@ -8,18 +8,10 @@ import com.smile.karaoke.utilities.ImageUtil
 import com.smile.karaoke.utilities.LogUtil
 import com.smile.u2bplayer.utilities.U2bPlayerUtil
 
-class U2bPlayFavFragment : ComFavFragment() {
+open class U2bFavFragment : ComFavFragment() {
 
     companion object {
-        private const val TAG: String = "U2bPFFragment"
-    }
-
-    // overriding the methods of ComFavFragment
-    override fun setClickListeners() {
-        exitImageButton?.apply {
-            visibility = View.INVISIBLE
-            isEnabled = false
-        }
+        private const val TAG: String = "U2bFavFragment"
     }
 
     override fun decoderButtonVisibility(): Int {

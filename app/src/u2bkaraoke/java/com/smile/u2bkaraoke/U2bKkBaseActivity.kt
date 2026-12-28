@@ -18,7 +18,7 @@ import com.smile.u2bkaraoke.fragments.U2bKKBaseFragment
 import com.smile.u2bkaraoke.fragments.U2bKaOkFragment
 import com.smile.u2bkaraoke.interfaces.U2bKkFunc
 import com.smile.karaoke.utilities.FragmentUtil
-import com.smile.u2bplayer.fragments.U2bPlayFavFragment
+import com.smile.u2bkaraoke.fragments.U2bKkFavFragment
 import com.smile.u2bplayer.fragments.U2bPlayFragment
 
 @OptIn(UnstableApi::class)
@@ -31,7 +31,7 @@ abstract class U2bKkBaseActivity : BaseActivity(), U2bKkFunc {
 
     private var tab0Fragment: androidx.fragment.app.Fragment? = null
     private val nFragment = U2bKaOkFragment()
-    private val u2bPFFragment = U2bPlayFavFragment()
+    private val u2bPFFragment = U2bKkFavFragment()
     var u2bPlayerFragment = U2bPlayFragment()
     private var fmContainerId: Int = 0
 
@@ -114,16 +114,16 @@ abstract class U2bKkBaseActivity : BaseActivity(), U2bKkFunc {
                         1-> {
                             LogUtil.d(TAG, "$logStr.$logStr2.position = 1")
                             val existing = supportFragmentManager
-                                .findFragmentByTag(FAV_FRAGMENT_TAG) as? U2bPlayFavFragment
+                                .findFragmentByTag(FAV_FRAGMENT_TAG) as? U2bKkFavFragment
                             LogUtil.d(TAG, "$logStr.$logStr2.position 1.existing = $existing")
                             val curF = supportFragmentManager.findFragmentById(fmContainerId)
                             LogUtil.d(TAG, "$logStr.$logStr2.position 1.curF = $curF")
-                            if (curF != null && curF !is U2bPlayFavFragment) {
+                            if (curF != null && curF !is U2bKkFavFragment) {
                                 tab0Fragment = curF
                             }
                             supportFragmentManager.let { fm ->
                                 fm.beginTransaction().apply {
-                                    if (curF != null && curF !is U2bPlayFavFragment) {
+                                    if (curF != null && curF !is U2bKkFavFragment) {
                                         hide(curF)
                                     }
                                     if (existing != null) {
