@@ -10,6 +10,7 @@ import com.smile.karaoke.constants.CommonConstants
 import com.smile.karaoke.fragments.ComFavFragment
 import com.smile.karaoke.fragments.OpenFileFragment
 import com.smile.karaoke.fragments.SafPickerFragment
+import com.smile.karaoke.utilities.FragmentUtil
 import com.smile.karaoke.utilities.LogUtil
 import com.smile.karaoke.utilities.PermissionUtil
 
@@ -26,17 +27,14 @@ abstract class UpBaseActivity: BaseActivity() {
     abstract fun getOpenFileFragment(): OpenFileFragment
     abstract fun getFavoriteFragment(): ComFavFragment
 
-    // private val openFragment = getOpenFileFragment()
-    // private val safPickerFragment = SafPickerFragment()
-    // private val favoriteFragment = getFavoriteFragment()
-    private var openFragment: OpenFileFragment? = null
-    private var safPickerFragment: SafPickerFragment? = null
-    private var favoriteFragment: ComFavFragment? = null
+    private val openFragment = getOpenFileFragment()
+    private val safPickerFragment = SafPickerFragment()
+    private val favoriteFragment = getFavoriteFragment()
 
     override fun onDestroy() {
-        openFragment = null
-        safPickerFragment = null
-        favoriteFragment = null
+        // openFragment = null
+        // safPickerFragment = null
+        // favoriteFragment = null
         super.onDestroy()
     }
 
@@ -51,55 +49,99 @@ abstract class UpBaseActivity: BaseActivity() {
             getString(R.string.files_picker),
             getString(R.string.my_favorites))
         tabLayout.addOnTabSelectedListener(object : OnTabSelectedListener {
+            val logStr = "OnTabSelectedListener"
             override fun onTabSelected(tab: TabLayout.Tab?) {
+                val logStr2 = "onTabSelected"
                 tab?.let {
+                    // val curF = supportFragmentManager.findFragmentById(containerId)
+                    // ✅ WORKS with show(): finds the fragment that is currently visible in containerId
+                    val curF = supportFragmentManager.fragments.firstOrNull { frag ->
+                        frag.id == containerId && frag.isVisible
+                    }
+                    LogUtil.d(TAG, "$logStr.$logStr2.curF = $curF")
                     when (it.position) {
                         0-> {
-                            LogUtil.d(TAG, "OnTabSelectedListener.onTabSelected.position = 0")
-                            val existing = supportFragmentManager
-                                .findFragmentByTag(OPEN_FRAGMENT_TAG) as? OpenFileFragment
-                            openFragment = existing ?: getOpenFileFragment()
-                            activity?.supportFragmentManager?.beginTransaction()?.apply {
-                                replace(containerId, openFragment!!,
-                                    OPEN_FRAGMENT_TAG)
-                                commit()
+                            LogUtil.d(TAG, "$logStr.$logStr2.position.0")
+                            supportFragmentManager.apply {
+                                val existing = findFragmentByTag(OPEN_FRAGMENT_TAG)
+                                        as? OpenFileFragment
+                                LogUtil.d(TAG, "$logStr.$logStr2.position.0.existing = $existing")
+                                if (existing == null) {
+                                    FragmentUtil.beginTransaction(
+                                        fm = this@apply,
+                                        fragContainerId = containerId,
+                                        nFragment = openFragment,
+                                        fragmentTag = OPEN_FRAGMENT_TAG,
+                                        currentFragment = curF
+                                    )
+                                } else {
+                                    FragmentUtil.showFragment(
+                                        fm = this@apply,
+                                        nFragment = existing,
+                                        currentFragment = curF
+                                    )
+                                }
                             }
                         }
                         1-> {
-                            LogUtil.d(TAG, "OnTabSelectedListener.onTabSelected.position = 1")
-                            val existing = supportFragmentManager
-                                .findFragmentByTag(PICKER_FRAGMENT_TAG) as? SafPickerFragment
-                            safPickerFragment = existing ?: SafPickerFragment()
-                            activity?.supportFragmentManager?.beginTransaction()?.apply {
-                                replace(containerId, safPickerFragment!!,
-                                    PICKER_FRAGMENT_TAG)
-                                commit()
+                            LogUtil.d(TAG, "$logStr.$logStr2.position.1")
+                            supportFragmentManager.apply {
+                                val existing = findFragmentByTag(PICKER_FRAGMENT_TAG)
+                                        as? SafPickerFragment
+                                LogUtil.d(TAG, "$logStr.$logStr2.position.1.existing = $existing")
+                                if (existing == null) {
+                                    FragmentUtil.beginTransaction(
+                                        fm = supportFragmentManager,
+                                        fragContainerId = containerId,
+                                        nFragment = safPickerFragment,
+                                        fragmentTag = PICKER_FRAGMENT_TAG,
+                                        currentFragment = curF
+                                    )
+                                } else {
+                                    FragmentUtil.showFragment(
+                                        fm = this@apply,
+                                        nFragment = existing,
+                                        currentFragment = curF
+                                    )
+                                }
                             }
                         }
                         2-> {
-                            LogUtil.d(TAG, "OnTabSelectedListener.onTabSelected.position = 1")
-                            val existing = supportFragmentManager
-                                .findFragmentByTag(FAVORITE_FRAGMENT_TAG) as? ComFavFragment
-                            favoriteFragment = existing ?: getFavoriteFragment()
-                            activity?.supportFragmentManager?.beginTransaction()?.apply {
-                                replace(containerId, favoriteFragment!!,
-                                    FAVORITE_FRAGMENT_TAG)
-                                commit()
+                            LogUtil.d(TAG, "$logStr.$logStr2.position.2")
+                            supportFragmentManager.apply {
+                                val existing = findFragmentByTag(FAVORITE_FRAGMENT_TAG)
+                                        as? ComFavFragment
+                                LogUtil.d(TAG, "$logStr.$logStr2.position.2.existing = $existing")
+                                if (existing == null) {
+                                    FragmentUtil.beginTransaction(
+                                        fm = this@apply,
+                                        fragContainerId = containerId,
+                                        nFragment = favoriteFragment,
+                                        fragmentTag = FAVORITE_FRAGMENT_TAG,
+                                        currentFragment = curF
+                                    )
+                                } else {
+                                    FragmentUtil.showFragment(
+                                        fm = this@apply,
+                                        nFragment = existing,
+                                        currentFragment = curF
+                                    )
+                                }
                             }
                         }
                         else->{
-                            LogUtil.d(TAG, "OnTabSelectedListener.onTabSelected.others")
+                            LogUtil.d(TAG, "$logStr.$logStr2.others")
                         }
                     }
                 }
             }
 
             override fun onTabUnselected(tab: TabLayout.Tab?) {
-                LogUtil.d(TAG, "OnTabSelectedListener.onTabUnselected")
+                LogUtil.d(TAG, "$logStr.onTabUnselected")
             }
 
             override fun onTabReselected(tab: TabLayout.Tab?) {
-                LogUtil.d(TAG, "OnTabSelectedListener.onTabReselected")
+                LogUtil.d(TAG, "$logStr.onTabReselected")
             }
 
         })
@@ -127,17 +169,17 @@ abstract class UpBaseActivity: BaseActivity() {
             when (index) {
                 1 -> {
                     it.postDelayed({
-                        safPickerFragment?.showVideoButton?.requestFocus()
+                        safPickerFragment.showVideoButton?.requestFocus()
                     }, delayTime)
                 }
                 2 -> {
                     it.postDelayed({
-                            favoriteFragment?.showVideoButton?.requestFocus()
+                            favoriteFragment.showVideoButton?.requestFocus()
                     }, delayTime)
                 }
                 else -> {
                     it.postDelayed({
-                        openFragment?.fileSearchEditText?.requestFocus()
+                        openFragment.fileSearchEditText?.requestFocus()
                     }, delayTime)
                 }
             }

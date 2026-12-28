@@ -38,4 +38,18 @@ object FragmentUtil {
             fm.executePendingTransactions()
         }
     }
+
+    fun showFragment(fm: FragmentManager,
+                     nFragment: Fragment,
+                     currentFragment: Fragment? = null
+    ) {
+        fm.beginTransaction().apply {
+            if (currentFragment != null) {
+                hide(currentFragment)
+            }
+            show(nFragment)
+            commit()
+        }
+        fm.executePendingTransactions()
+    }
 }
