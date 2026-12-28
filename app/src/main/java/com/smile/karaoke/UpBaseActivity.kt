@@ -19,9 +19,9 @@ abstract class UpBaseActivity: BaseActivity() {
 
     companion object {
         private const val TAG = "UpBaseActivity"
-        private const val OPEN_FRAGMENT_TAG : String = "OPEN_FILES"
-        private const val PICKER_FRAGMENT_TAG : String = "FILES_PICKER"
-        private const val FAVORITE_FRAGMENT_TAG : String = "MY_FAVORITES"
+        private const val OPEN_FRAGMENT_TAG  = "OpenFilesTag"
+        private const val PICKER_FRAGMENT_TAG = "FilesPickerTag"
+        private const val FAVORITE_FRAGMENT_TAG = "MyFavoritesTag"
     }
 
     abstract fun getOpenFileFragment(): OpenFileFragment
@@ -53,7 +53,7 @@ abstract class UpBaseActivity: BaseActivity() {
             override fun onTabSelected(tab: TabLayout.Tab?) {
                 val logStr2 = "onTabSelected"
                 tab?.let {
-                    // val curF = supportFragmentManager.findFragmentById(containerId)
+                    // val curF = supportFragmentManager.findFragmentById(containerId) does not work
                     // ✅ WORKS with show(): finds the fragment that is currently visible in containerId
                     val curF = supportFragmentManager.fragments.firstOrNull { frag ->
                         frag.id == containerId && frag.isVisible

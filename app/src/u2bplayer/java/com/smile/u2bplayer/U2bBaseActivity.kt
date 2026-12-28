@@ -23,20 +23,18 @@ abstract class U2bBaseActivity : BaseActivity() {
 
     companion object {
         private var TAG : String = "U2bBaseActivity"
-        private const val SEARCH_FRAGMENT_TAG : String = "SearchVideos"
-        private const val U2B_FAV_FRAGMENT_TAG : String = "U2bSearchFavorites"
+        private const val SEARCH_FRAGMENT_TAG : String = "SearchVideosTag"
+        private const val U2B_FAV_FRAGMENT_TAG : String = "U2bFavoritesTag"
     }
     abstract fun getSearchFragment(): SearchYTFragment
 
-    private var tab0Fragment: androidx.fragment.app.Fragment? = null
-    private lateinit var searchFragment: SearchYTFragment
+    private val searchFragment = getSearchFragment()
     private val u2bPFFragment = U2bFavFragment()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         LogUtil.d(TAG, "onCreate")
-        U2bSingleton.videos.clear() // moved from SearchVideosFragment
-        searchFragment = getSearchFragment()
+        U2bSingleton.videos.clear()
     }
     override fun onDestroy() {
         LogUtil.d(TAG, "onDestroy")
@@ -64,66 +62,62 @@ abstract class U2bBaseActivity : BaseActivity() {
             override fun onTabSelected(tab: TabLayout.Tab?) {
                 val logStr2 = "onTabSelected"
                 tab?.let {
+                    // val curF = supportFragmentManager.findFragmentById(containerId) does not work
+                    // ✅ WORKS with show(): finds the fragment that is currently visible in containerId
+                    val curF = supportFragmentManager.fragments.firstOrNull { frag ->
+                        frag.id == containerId && frag.isVisible
+                    }
+                    LogUtil.d(TAG, "$logStr.$logStr2.curF = $curF")
                     when (it.position) {
                         0-> {
-                            LogUtil.d(TAG, "$logStr.$logStr2.position = 0")
+                            LogUtil.d(TAG, "$logStr.$logStr2.position.0")
                             supportFragmentManager.apply {
-                                val curF = findFragmentById(containerId)
-                                LogUtil.d(TAG, "$logStr.$logStr2.position = 0.curF = $curF")
-                                if (curF == null) {
+                                val existing = findFragmentByTag(SEARCH_FRAGMENT_TAG)
+                                        as? SearchYTFragment
+                                LogUtil.d(TAG, "$logStr.$logStr2.position.0.existing = $existing")
+                                if (existing == null) {
                                     FragmentUtil.beginTransaction(
                                         fm = this@apply,
                                         fragContainerId = containerId,
                                         nFragment = searchFragment,
-                                        fragmentTag = SEARCH_FRAGMENT_TAG
+                                        fragmentTag = SEARCH_FRAGMENT_TAG,
+                                        currentFragment = curF
                                     )
                                 } else {
-                                    val favF = findFragmentByTag(U2B_FAV_FRAGMENT_TAG)
-                                    if (favF != null && favF.isVisible) {
-                                        LogUtil.d(TAG, "$logStr.$logStr2.position 0.setFragmentResult.BACK_FROM_FAVORITES")
-                                        setFragmentResult(
-                                            CommonConstants.BACK_FROM_FAVORITES,
-                                            Bundle.EMPTY
-                                        )
-                                        beginTransaction().apply {
-                                            hide(favF)
-                                            val showF = tab0Fragment ?: searchFragment
-                                            show(showF)
-                                            commit()
-                                        }
-                                        executePendingTransactions()
-                                    }
+                                    LogUtil.d(TAG, "$logStr.$logStr2.position 0.setFragmentResult.BACK_FROM_FAVORITES")
+                                    setFragmentResult(
+                                        CommonConstants.BACK_FROM_FAVORITES,
+                                        Bundle.EMPTY
+                                    )
+                                    FragmentUtil.showFragment(
+                                        fm = this@apply,
+                                        nFragment = existing,
+                                        currentFragment = curF
+                                    )
                                 }
                             }
                         }
                         1-> {
-                            LogUtil.d(TAG, "$logStr.$logStr2.position = 1")
-                            val existing = supportFragmentManager
-                                .findFragmentByTag(U2B_FAV_FRAGMENT_TAG) as? U2bFavFragment
-                            LogUtil.d(TAG, "$logStr.$logStr2.position 1.existing = $existing")
-                            val curF = supportFragmentManager.findFragmentById(containerId)
-                            LogUtil.d(TAG, "$logStr.$logStr2.position 1.curF = $curF")
-                            if (curF != null && curF !is U2bFavFragment) {
-                                tab0Fragment = curF
-                            }
-                            supportFragmentManager.let { fm ->
-                                fm.beginTransaction().apply {
-                                    if (curF != null && curF !is U2bFavFragment) {
-                                        hide(curF)
-                                    }
-                                    if (existing != null) {
-                                        LogUtil.d(TAG, "$logStr.$logStr2.position 1.setFragmentResult.SELECT_TO_FAVORITES")
-                                        fm.setFragmentResult(
-                                            CommonConstants.SELECT_TO_FAVORITES,
-                                            Bundle.EMPTY
-                                        )
-                                        show(existing)
-                                    } else {
-                                        add(containerId, u2bPFFragment, U2B_FAV_FRAGMENT_TAG)
-                                    }
-                                    commit()
+                            LogUtil.d(TAG, "$logStr.$logStr2.position.1")
+                            supportFragmentManager.apply {
+                                val existing = findFragmentByTag(U2B_FAV_FRAGMENT_TAG)
+                                        as? U2bFavFragment
+                                LogUtil.d(TAG, "$logStr.$logStr2.position 1.existing = $existing")
+                                if (existing == null) {
+                                    FragmentUtil.beginTransaction(
+                                        fm = this@apply,
+                                        fragContainerId = containerId,
+                                        nFragment = u2bPFFragment,
+                                        fragmentTag = U2B_FAV_FRAGMENT_TAG,
+                                        currentFragment = curF
+                                    )
+                                } else {
+                                    FragmentUtil.showFragment(
+                                        fm = this@apply,
+                                        nFragment = existing,
+                                        currentFragment = curF
+                                    )
                                 }
-                                fm.executePendingTransactions()
                             }
                         }
                         else->{

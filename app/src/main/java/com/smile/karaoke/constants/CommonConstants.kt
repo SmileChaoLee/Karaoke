@@ -15,5 +15,4 @@ object CommonConstants {
     const val TV_SPAN_COUNT = 8
     const val POST_DELAY_TIME = 600L    // 600 milliseconds
     const val BACK_FROM_FAVORITES = "BackFromFavorites"
-    const val SELECT_TO_FAVORITES = "SelectToFavorites"
 }

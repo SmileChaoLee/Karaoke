@@ -4,7 +4,6 @@ import androidx.annotation.OptIn
 import androidx.media3.common.util.UnstableApi
 import com.smile.karaoke.utilities.LogUtil
 import com.smile.u2bplayer.fragments.BkSearchFragment
-import com.smile.u2bplayer.fragments.SearchYTFragment
 
 @OptIn(UnstableApi::class)
 open class U2bPlayerActivity : U2bBaseActivity() {

@@ -26,7 +26,7 @@ abstract class U2bKkBaseActivity : BaseActivity(), U2bKkFunc {
 
     companion object {
         private const val TAG = "U2bKkBaseAct"
-        private const val FAV_FRAGMENT_TAG = "U2bPlayFavFragmentTag"
+        private const val U2BKK_FAV_FRAGMENT_TAG = "U2bKKFavFragmentTag"
     }
 
     private var tab0Fragment: androidx.fragment.app.Fragment? = null
@@ -76,14 +76,14 @@ abstract class U2bKkBaseActivity : BaseActivity(), U2bKkFunc {
         tabLayout.addOnTabSelectedListener(object : OnTabSelectedListener {
             val logStr = "OnTabSelectedListener"
             override fun onTabSelected(tab: TabLayout.Tab?) {
+                val logStr2 = "onTabSelected"
                 tab?.let {
-                    val logStr2 = "onTabSelected"
                     when (it.position) {
                         0-> {
-                            LogUtil.d(TAG, "$logStr.$logStr2.position = 0")
+                            LogUtil.d(TAG, "$logStr.$logStr2.position.0")
                             supportFragmentManager.apply {
                                 val curF = findFragmentById(fmContainerId)
-                                LogUtil.d(TAG, "$logStr.$logStr2.position = 0.curF = $curF")
+                                LogUtil.d(TAG, "$logStr.$logStr2.position.0.curF = $curF")
                                 if (curF == null) {
                                     FragmentUtil.beginTransaction(
                                         fm = this@apply,
@@ -91,16 +91,16 @@ abstract class U2bKkBaseActivity : BaseActivity(), U2bKkFunc {
                                         nFragment = nFragment
                                     )
                                 } else {
-                                    val favF = findFragmentByTag(FAV_FRAGMENT_TAG)
+                                    val favF = findFragmentByTag(U2BKK_FAV_FRAGMENT_TAG)
                                     if (favF != null && favF.isVisible) {
-                                        LogUtil.d(TAG, "$logStr.$logStr2.position 0.setFragmentResult.BACK_FROM_FAVORITES")
+                                        LogUtil.d(TAG, "$logStr.$logStr2.position.0.setFragmentResult.BACK_FROM_FAVORITES")
                                         setFragmentResult(
                                             CommonConstants.BACK_FROM_FAVORITES,
                                             Bundle.EMPTY
                                         )
                                         beginTransaction().apply {
-                                            LogUtil.d(TAG, "$logStr.$logStr2.position 0.tab0Fragment = $tab0Fragment")
-                                            LogUtil.d(TAG, "$logStr.$logStr2.position 0.nFragment = $nFragment")
+                                            LogUtil.d(TAG, "$logStr.$logStr2.position.0.tab0Fragment = $tab0Fragment")
+                                            LogUtil.d(TAG, "$logStr.$logStr2.position.0.nFragment = $nFragment")
                                             hide(favF)
                                             val showF = tab0Fragment ?: nFragment
                                             show(showF)
@@ -112,12 +112,12 @@ abstract class U2bKkBaseActivity : BaseActivity(), U2bKkFunc {
                             }
                         }
                         1-> {
-                            LogUtil.d(TAG, "$logStr.$logStr2.position = 1")
+                            LogUtil.d(TAG, "$logStr.$logStr2.position.1")
                             val existing = supportFragmentManager
-                                .findFragmentByTag(FAV_FRAGMENT_TAG) as? U2bKkFavFragment
-                            LogUtil.d(TAG, "$logStr.$logStr2.position 1.existing = $existing")
+                                .findFragmentByTag(U2BKK_FAV_FRAGMENT_TAG) as? U2bKkFavFragment
+                            LogUtil.d(TAG, "$logStr.$logStr2.position.1.existing = $existing")
                             val curF = supportFragmentManager.findFragmentById(fmContainerId)
-                            LogUtil.d(TAG, "$logStr.$logStr2.position 1.curF = $curF")
+                            LogUtil.d(TAG, "$logStr.$logStr2.position.1.curF = $curF")
                             if (curF != null && curF !is U2bKkFavFragment) {
                                 tab0Fragment = curF
                             }
@@ -127,14 +127,9 @@ abstract class U2bKkBaseActivity : BaseActivity(), U2bKkFunc {
                                         hide(curF)
                                     }
                                     if (existing != null) {
-                                        LogUtil.d(TAG, "$logStr.$logStr2.position 1.setFragmentResult.SELECT_TO_FAVORITES")
-                                        fm.setFragmentResult(
-                                            CommonConstants.SELECT_TO_FAVORITES,
-                                            Bundle.EMPTY
-                                        )
                                         show(existing)
                                     } else {
-                                        add(fmContainerId, u2bPFFragment, FAV_FRAGMENT_TAG)
+                                        add(fmContainerId, u2bPFFragment, U2BKK_FAV_FRAGMENT_TAG)
                                     }
                                     commit()
                                 }

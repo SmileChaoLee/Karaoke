@@ -21,21 +21,27 @@ object FragmentUtil {
                          fragmentTag: String? = null,
                          currentFragment: Fragment? = null
     ) {
-        LogUtil.d(TAG, "beginTransaction.fm.isStateSaved = ${fm.isStateSaved}")
+        val logStr = "beginTransaction"
+        LogUtil.d(TAG, "$logStr.fm.isStateSaved = ${fm.isStateSaved}")
         Handler(Looper.getMainLooper()).post {
             val fTag = fragmentTag ?: FRAGMENT_TAG
             val curF = currentFragment ?: fm.findFragmentById(fragContainerId)
-            fm.beginTransaction().apply {
-                if (curF != null) {
-                    hide(curF)
-                    add(fragContainerId, nFragment, fTag)
-                } else {
-                    replace(fragContainerId, nFragment, fTag)
+            LogUtil.d(TAG, "$logStr.curF = $curF")
+            try {
+                fm.beginTransaction().apply {
+                    if (curF != null) {
+                        hide(curF)
+                        add(fragContainerId, nFragment, fTag)
+                    } else {
+                        replace(fragContainerId, nFragment, fTag)
+                    }
+                    addToBackStack(null)
+                    commit()
                 }
-                addToBackStack(null)
-                commit()
+                fm.executePendingTransactions()
+            } catch (e : Exception) {
+                LogUtil.e(TAG, "$logStr.Exception:", e)
             }
-            fm.executePendingTransactions()
         }
     }
 
@@ -43,13 +49,18 @@ object FragmentUtil {
                      nFragment: Fragment,
                      currentFragment: Fragment? = null
     ) {
-        fm.beginTransaction().apply {
-            if (currentFragment != null) {
-                hide(currentFragment)
+        val logStr = "showFragment"
+        try {
+            fm.beginTransaction().apply {
+                if (currentFragment != null) {
+                    hide(currentFragment)
+                }
+                show(nFragment)
+                commit()
             }
-            show(nFragment)
-            commit()
+            fm.executePendingTransactions()
+        } catch (e : Exception) {
+            LogUtil.e(TAG, "$logStr.Exception:", e)
         }
-        fm.executePendingTransactions()
     }
 }
