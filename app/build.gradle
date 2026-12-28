@@ -50,8 +50,8 @@ android {
     defaultConfig {
         targetSdk sdk_version.target
         minSdk sdk_version.min
-        versionCode 1028
-        versionName "10.28"
+        versionCode 1029
+        versionName "10.29"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -105,33 +105,33 @@ android {
         }
         register("u2bplayer") {
             dimension = "karaoke"
-            versionCode 131
-            versionName "1.31"
+            versionCode 132
+            versionName "1.32"
             applicationId = "com.smile.u2bplayer"
         }
         register("u2bplayer2") {
             // for Amazon app store only
             dimension = "karaoke"
-            versionCode 131
-            versionName "1.31"
+            versionCode 132
+            versionName "1.32"
             applicationId = "com.smile.youtubeplayer"
         }
         register("u2bkaraoke") {
             dimension = "karaoke"
-            versionCode 121
-            versionName "1.21"
+            versionCode 122
+            versionName "1.22"
             applicationId = "com.smile.u2bkaraoke"
         }
         register("u2bkaraoke2") {
             dimension = "karaoke"
-            versionCode 121
-            versionName "1.21"
+            versionCode 122
+            versionName "1.22"
             applicationId = "com.smile.u2bkaraoke"
         }
         register("u2bkktool") {
             dimension = "karaoke"
-            versionCode 103
-            versionName "1.03"
+            versionCode 104
+            versionName "1.04"
             manifestPlaceholders = [
                     toolAppIcon: "@drawable/u2bkktool_app_icon",
                     toolAppName: "@string/u2bkktool_app_name"
@@ -141,8 +141,8 @@ android {
         register("u2bkktool2") {
             // for Amazon app store only
             dimension = "karaoke"
-            versionCode 103
-            versionName "1.03"
+            versionCode 104
+            versionName "1.04"
             manifestPlaceholders = [
                     toolAppIcon: "@drawable/u2bkktool2_app_icon",
                     toolAppName: "@string/u2bkktool2_app_name"
