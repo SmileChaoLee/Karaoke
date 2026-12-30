@@ -116,26 +116,20 @@ private fun EditSongScreen(
     val succeededMsg = "Succeeded"
     val failedMsg = "Failed"
     val dateFormat = remember { SimpleDateFormat(DATE_PATTERN, Locale.US) }
-    val songNoIndex = 0
-    val songNaIndex = 1
-    val langIndex = 2
-    val numOfWordIndex = 3
-    val numFwIndex = 4
-    val numPwIndex = 5
-    val sing1Index = 6
-    val sing2Index = 7
-    val chorIndex = 8
-    val vodYnIndex = 9
-    val musicTrackIndex = 10
-    val vocalTrackIndex = 11
-    val inDateIndex = 12
+    val songNaIndex = 0
+    val langIndex = 1
+    val numOfWordIndex = 2
+    val sing1Index = 3
+    val sing2Index = 4
+    val chorIndex = 5
+    val vodYnIndex = 6
+    val musicTrackIndex = 7
+    val vocalTrackIndex = 8
+    val inDateIndex = 9
     val labels = buildList {
-        add(songNoIndex, "Song No.")
         add(songNaIndex, "Song Name")
         add(langIndex, "Language")
         add(numOfWordIndex, "Num_Of_word")
-        add(numFwIndex, "Num_fw")
-        add(numPwIndex, "Num_pw")
         add(sing1Index, "Singer 1")
         add(sing2Index, "Singer 2")
         add(chorIndex, "Chorus")
@@ -147,12 +141,9 @@ private fun EditSongScreen(
     var values by remember(initialSong) {
         mutableStateOf(
             buildList {
-                add(songNoIndex, initialSong.songNo)
                 add(songNaIndex, initialSong.songNa)
                 add(langIndex, initialSong.languageNa)
                 add(numOfWordIndex, initialSong.sNumWord.toString())
-                add(numFwIndex, initialSong.numFw.toString())
-                add(numPwIndex, initialSong.numPw.uppercase(Locale.ROOT).filter { it in 'A'..'Z' }.take(1))
                 add(sing1Index, initialSong.singer1Na)
                 add(sing2Index, initialSong.singer2Na)
                 add(chorIndex, initialSong.chor.uppercase(Locale.ROOT).filter { it == 'Y' || it == 'N' }.take(1))
@@ -183,11 +174,10 @@ private fun EditSongScreen(
 
     var saving by remember { mutableStateOf(false) }
     var saveStatusMessage by remember { mutableStateOf("") }
-    val integerFields = setOf(numOfWordIndex, numFwIndex)
+    val integerFields = setOf(numOfWordIndex)
     val padding = Modifier.padding(horizontal = 16.dp)
 
     val sNumWord = values[numOfWordIndex].toIntOrNull()
-    val numFw = values[numFwIndex].toIntOrNull()
     val inDate = remember(values) {
         runCatching {
             dateFormat.isLenient = false
@@ -198,18 +188,10 @@ private fun EditSongScreen(
         val trimmedValue = value.trim()
         when {
             trimmedValue.isBlank() -> "${labels[index]} cannot be empty"
-            /*
-            index == songNoIndex && !trimmedValue.matches(Regex("[0-9]{6}")) ->
-                "Song No. must contain 6 digits"
-            */
             index == langIndex && languages.isNotEmpty() && languages.none { it.langNa.equals(trimmedValue, ignoreCase = true) } ->
                 "Language does not exist"
             index == numOfWordIndex && (sNumWord == null || sNumWord !in 1..25) ->
                 "Num_Of_word must be 1 to 25"
-            index == numFwIndex && (numFw == null || numFw !in 0..50) ->
-                "Num_fw must be between 0 and 50"
-            index == numPwIndex && (trimmedValue.length != 1 || trimmedValue[0] !in 'A'..'Z') ->
-                "Num_pw must be one letter from A to Z"
             index == sing1Index && singers.isNotEmpty() && singers.none { it.singNa.equals(trimmedValue, ignoreCase = true) } ->
                 "Singer 1 does not exist"
             index == sing2Index && singers.isNotEmpty() && singers.none { it.singNa.equals(trimmedValue, ignoreCase = true) } ->
@@ -259,21 +241,10 @@ private fun EditSongScreen(
                         modifier = Modifier.fillMaxWidth().then(padding)
                     )
                 } else {
-                    if (index == songNoIndex) {
-                        Text(
-                            text = "Song No. cannot be changed",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = padding
-                        )
-                    }
                     OutlinedTextField(
-                        readOnly = index == songNoIndex,
                         value = values[index],
                         onValueChange = { newValue ->
                             val inputValue = when (index) {
-                                /* songNoIndex -> newValue.filter { it in '0'..'9' }.take(6) */
-                                numPwIndex -> newValue.uppercase(Locale.ROOT).filter { it in 'A'..'Z' }.take(1)
                                 chorIndex, vodYnIndex -> newValue.uppercase(Locale.ROOT)
                                     .filter { it == 'Y' || it == 'N' }
                                     .take(1)
@@ -285,9 +256,9 @@ private fun EditSongScreen(
                         },
                         label = { Text(label) },
                         keyboardOptions = KeyboardOptions(
-                            keyboardType = if (index == songNoIndex || index in integerFields || index in setOf(musicTrackIndex, vocalTrackIndex)) KeyboardType.Number
+                            keyboardType = if (index in integerFields || index in setOf(musicTrackIndex, vocalTrackIndex)) KeyboardType.Number
                             else KeyboardType.Text,
-                            capitalization = if (index in setOf(numPwIndex, chorIndex, vodYnIndex)) KeyboardCapitalization.Characters
+                            capitalization = if (index in setOf(chorIndex, vodYnIndex)) KeyboardCapitalization.Characters
                             else KeyboardCapitalization.None
                         ),
                         isError = fieldErrors[index] != null,
@@ -321,19 +292,13 @@ private fun EditSongScreen(
                         }
 
                         val editedSong = initialSong.copy(
-                            songNo = values[songNoIndex],
                             songNa = values[songNaIndex],
                             languageId = selectedLang?.id ?: initialSong.languageId,
-                            languageNo = selectedLang?.langNo ?: initialSong.languageNo,
                             languageNa = values[langIndex].trim(),
                             sNumWord = checkNotNull(sNumWord),
-                            numFw = checkNotNull(numFw),
-                            numPw = values[numPwIndex],
                             singer1Id = selectedSinger1?.id ?: initialSong.singer1Id,
-                            singer1No = selectedSinger1?.singNo ?: initialSong.singer1No,
                             singer1Na = values[sing1Index].trim(),
                             singer2Id = selectedSinger2?.id ?: initialSong.singer2Id,
-                            singer2No = selectedSinger2?.singNo ?: initialSong.singer2No,
                             singer2Na = values[sing2Index].trim(),
                             chor = values[chorIndex],
                             vodYn = values[vodYnIndex],

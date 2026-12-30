@@ -33,7 +33,7 @@
         </TextView>
     </LinearLayout>
     <LinearLayout
-        android:id="@+id/songNo_Layout"
+        android:id="@+id/songInfo_Layout"
         android:orientation="horizontal"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

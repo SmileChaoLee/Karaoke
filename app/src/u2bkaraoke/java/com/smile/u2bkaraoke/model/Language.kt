@@ -8,9 +8,5 @@ import kotlinx.parcelize.Parcelize
 data class Language(
     @SerializedName("id")
     var id: Int = 0,
-    @SerializedName("langNo")
-    var langNo: String = "",
     @SerializedName("langNa")
-    var langNa: String = "",
-    @SerializedName("langEn")
-    var langEn: String = ""): Parcelable
+    var langNa: String = ""): Parcelable

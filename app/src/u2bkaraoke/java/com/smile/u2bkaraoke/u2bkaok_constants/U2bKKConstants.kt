@@ -12,5 +12,7 @@ object U2bKKConstants {
     const val SONG_TO_SINGER = "SongToSinger"
     const val SEARCH_YT_TO_SONG = "SearchYouTubeToSong"
     const val CHAO_URL = "http://137.184.120.171/"
+    // const val CHAO_URL = "http://10.0.2.2:5000/" // for the Emulator
+    // const val CHAO_URL = "http://66.23.69.223:5000/"
     // const val CHAO_URL = "http://192.168.0.234:5000/"
 }

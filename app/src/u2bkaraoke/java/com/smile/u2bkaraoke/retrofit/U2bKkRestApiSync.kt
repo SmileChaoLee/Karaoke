@@ -425,28 +425,21 @@ class U2bKkRestApiSync private constructor() {
             for (song: Song? in it.songs) {
                 song?.apply {
                     id = id ?: 0
-                    songNo = songNo ?: ""
                     songNa = songNa ?: ""
                     sNumWord = sNumWord ?: 0
-                    numFw = numFw ?: 0
-                    numPw = numPw ?: "0"
                     chor = chor ?: "N"
                     nMpeg = nMpeg ?: "11"
                     mMpeg = mMpeg ?: "12"
                     vodYn = vodYn ?: "Y"
                     vodNo = vodNo ?: ""
                     pathname = pathname ?: ""
-                    ordNo = ordNo ?: 0
                     orderNum = orderNum ?: 0
                     ordOldN = ordOldN ?: 0
                     languageId = languageId ?: 0
-                    languageNo = languageNo ?: ""
                     languageNa = languageNa ?: ""
                     singer1Id = singer1Id ?: 0
-                    singer1No = singer1No ?: ""
                     singer1Na = singer1Na ?: ""
                     singer2Id = singer2Id ?: 0
-                    singer2No = singer2No ?: ""
                     singer2Na = singer2Na ?: ""
                     inDate = inDate ?: Date()
                 }
@@ -462,9 +455,7 @@ class U2bKkRestApiSync private constructor() {
             for (language: Language? in it.languages) {
                 language?.apply {
                     id = id ?: 0
-                    langNo = langNo ?: ""
                     langNa = langNa ?: ""
-                    langEn = langEn ?: ""
                 }
             }
         }
@@ -478,13 +469,10 @@ class U2bKkRestApiSync private constructor() {
             for (singer: Singer? in it.singers) {
                 singer?.apply {
                     id = id ?: 0
-                    singNo = singNo ?: ""
                     singNa = singNa ?: ""
                     sex = sex ?: ""
                     chor = chor ?: ""
                     hot = hot ?: ""
-                    numFw = numFw ?: 0
-                    numPw = numPw ?: ""
                     picFile = picFile ?: ""
                 }
             }
