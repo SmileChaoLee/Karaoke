@@ -9,6 +9,7 @@ import com.smile.u2bkaraoke.model.Song
 import dagger.Module
 import dagger.Provides
 import javax.inject.Named
+import java.util.ArrayList
 
 @Module
 class PrimitiveModule {

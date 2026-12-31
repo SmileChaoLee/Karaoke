@@ -8,7 +8,7 @@ import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 import com.smile.karaoke.models.SongInfo
 import com.smile.karaoke.utilities.LogUtil
-import kotlin.jvm.java
+import java.util.ArrayList
 
 @Database(entities = [SongInfo::class], version = 5)
 abstract class FavSongDatabase : RoomDatabase() {

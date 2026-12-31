@@ -17,7 +17,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExposedDropdownMenu
 import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
@@ -32,7 +32,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.lifecycleScope
@@ -121,19 +120,15 @@ private fun EditSongScreen(
     val numOfWordIndex = 2
     val sing1Index = 3
     val sing2Index = 4
-    val chorIndex = 5
-    val vodYnIndex = 6
-    val musicTrackIndex = 7
-    val vocalTrackIndex = 8
-    val inDateIndex = 9
+    val musicTrackIndex = 5
+    val vocalTrackIndex = 6
+    val inDateIndex = 7
     val labels = buildList {
         add(songNaIndex, "Song Name")
         add(langIndex, "Language")
         add(numOfWordIndex, "Num_Of_word")
         add(sing1Index, "Singer 1")
         add(sing2Index, "Singer 2")
-        add(chorIndex, "Chorus")
-        add(vodYnIndex, "Vod_yn")
         add(musicTrackIndex, "Music_track")
         add(vocalTrackIndex, "Vocal_Track")
         add(inDateIndex, "In_Date")
@@ -146,8 +141,6 @@ private fun EditSongScreen(
                 add(numOfWordIndex, initialSong.sNumWord.toString())
                 add(sing1Index, initialSong.singer1Na)
                 add(sing2Index, initialSong.singer2Na)
-                add(chorIndex, initialSong.chor.uppercase(Locale.ROOT).filter { it == 'Y' || it == 'N' }.take(1))
-                add(vodYnIndex, initialSong.vodYn.uppercase(Locale.ROOT).filter { it == 'Y' || it == 'N' }.take(1))
                 add(musicTrackIndex, initialSong.nMpeg)
                 add(vocalTrackIndex, initialSong.mMpeg)
                 add(inDateIndex, dateFormat.format(initialSong.inDate))
@@ -196,8 +189,6 @@ private fun EditSongScreen(
                 "Singer 1 does not exist"
             index == sing2Index && singers.isNotEmpty() && singers.none { it.singNa.equals(trimmedValue, ignoreCase = true) } ->
                 "Singer 2 does not exist"
-            index == chorIndex && trimmedValue !in setOf("Y", "N") -> "Chorus must be Y or N"
-            index == vodYnIndex && trimmedValue !in setOf("Y", "N") -> "Vod_yn must be Y or N"
             index == musicTrackIndex && !trimmedValue.matches(Regex("[0-9]{2}")) ->
                 "Music_track must contain 2 digits"
             index == vocalTrackIndex && !trimmedValue.matches(Regex("[0-9]{2}")) ->
@@ -245,9 +236,6 @@ private fun EditSongScreen(
                         value = values[index],
                         onValueChange = { newValue ->
                             val inputValue = when (index) {
-                                chorIndex, vodYnIndex -> newValue.uppercase(Locale.ROOT)
-                                    .filter { it == 'Y' || it == 'N' }
-                                    .take(1)
                                 musicTrackIndex, vocalTrackIndex -> newValue.filter { it in '0'..'9' }.take(2)
                                 else -> newValue
                             }
@@ -258,8 +246,6 @@ private fun EditSongScreen(
                         keyboardOptions = KeyboardOptions(
                             keyboardType = if (index in integerFields || index in setOf(musicTrackIndex, vocalTrackIndex)) KeyboardType.Number
                             else KeyboardType.Text,
-                            capitalization = if (index in setOf(chorIndex, vodYnIndex)) KeyboardCapitalization.Characters
-                            else KeyboardCapitalization.None
                         ),
                         isError = fieldErrors[index] != null,
                         singleLine = true,
@@ -300,8 +286,6 @@ private fun EditSongScreen(
                             singer1Na = values[sing1Index].trim(),
                             singer2Id = selectedSinger2?.id ?: initialSong.singer2Id,
                             singer2Na = values[sing2Index].trim(),
-                            chor = values[chorIndex],
-                            vodYn = values[vodYnIndex],
                             nMpeg = values[musicTrackIndex],
                             mMpeg = values[vocalTrackIndex],
                             inDate = checkNotNull(inDate)
@@ -328,7 +312,6 @@ private fun EditSongScreen(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun SearchableDropdownField(
     value: String,

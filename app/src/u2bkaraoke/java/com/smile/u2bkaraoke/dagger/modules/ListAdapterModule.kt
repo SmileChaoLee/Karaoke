@@ -8,6 +8,7 @@ import com.smile.u2bkaraoke.adapters.SongListAdapter
 import dagger.Module
 import dagger.Provides
 import javax.inject.Named
+import java.util.ArrayList
 
 @Module
 class ListAdapterModule {

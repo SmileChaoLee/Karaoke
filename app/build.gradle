@@ -43,6 +43,7 @@ android {
     }
 
     compileSdk = sdk_version.compile
+    compileSdkMinor = 1
 
     // Force Gradle to use your healthy NDK 27 installation
     ndkVersion '27.3.13750724'
@@ -294,11 +295,11 @@ android {
         compose true
     }
 
-    room {
-        schemaDirectory "$projectDir/schemas"
-    }
-
     namespace 'com.smile.karaoke'
+}
+
+room {
+    schemaDirectory "$projectDir/schemas"
 }
 
 allprojects {
@@ -355,7 +356,6 @@ dependencies {
     implementation libs.room.runtime
 
     implementation libs.dagger
-    ksp libs.dagger.android.processor
     ksp libs.dagger.compiler
 
     // This block runs after the project is configured

@@ -15,7 +15,7 @@ import com.smile.karaoke.utilities.LogUtil
 import com.smile.smilelibraries.utilities.ScreenUtil
 import java.util.ArrayList
 
-class U2bRecyclerAdapter (
+open class U2bRecyclerAdapter (
     private val itemListener : RecyclerItemListener,
     private val mList:  ArrayList<SongDescription>,
     private val textFontSize: Float

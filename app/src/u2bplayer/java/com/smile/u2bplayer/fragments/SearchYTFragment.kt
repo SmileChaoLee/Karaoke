@@ -46,14 +46,14 @@ open class SearchYTFragment : ItemsBaseFragment(), RecyclerItemListener {
     }
 
     private var searchButton: ImageButton? = null
-    private var selectAllButton: ImageButton? = null
-    private var unselectButton: ImageButton? = null
-    private var playSelectedButton: ImageButton? = null
-    private var addToFavoriteButton: ImageButton? = null
+    var selectAllButton: ImageButton? = null
+    var unselectButton: ImageButton? = null
+    var playSelectedButton: ImageButton? = null
+    var addToFavoriteButton: ImageButton? = null
     private var searchEditTextView: EditText? = null
     private var searchRecyclerView: RecyclerView? = null
     private var loadingMsgTextView: TextView? = null
-    var myRecyclerViewAdapter : U2bRecyclerAdapter? = null
+    var myViewAdapter : U2bRecyclerAdapter? = null
     val selectedSongs : ArrayList<SongInfo> = ArrayList()
     var applicationId = ""
     var lastSearchTerm = ""
@@ -230,7 +230,7 @@ open class SearchYTFragment : ItemsBaseFragment(), RecyclerItemListener {
     }
 
     fun updateRecyclerView() {
-        myRecyclerViewAdapter?.myNotifyDataSetChanged()
+        myViewAdapter?.myNotifyDataSetChanged()
         loadingMsgTextView?.visibility = View.GONE
         setProperFocus()
     }
@@ -257,7 +257,7 @@ open class SearchYTFragment : ItemsBaseFragment(), RecyclerItemListener {
                     isUpdated = true
                 }
             }
-            if (isUpdated) myRecyclerViewAdapter?.myNotifyItemChanged(position)
+            if (isUpdated) myViewAdapter?.myNotifyItemChanged(position)
         }
     }
 
@@ -297,7 +297,7 @@ open class SearchYTFragment : ItemsBaseFragment(), RecyclerItemListener {
         }
     }
 
-    open fun addToFavoriteDatabase() {
+    private fun addToFavoriteDatabase() {
         LogUtil.d(TAG, "addToFavoriteDatabase")
         val act = activity ?: return
         lifecycleScope.launch(Dispatchers.IO) {
@@ -322,7 +322,7 @@ open class SearchYTFragment : ItemsBaseFragment(), RecyclerItemListener {
             U2bSingleton.videos[i].run {
                 if (song.included != "0") {
                     song.included = "0"
-                    myRecyclerViewAdapter?.notifyItemChanged(i)
+                    myViewAdapter?.notifyItemChanged(i)
                 }
             }
         }
@@ -333,7 +333,7 @@ open class SearchYTFragment : ItemsBaseFragment(), RecyclerItemListener {
             U2bSingleton.videos[i].run {
                 if (song.included != "1") {
                     song.included = "1"
-                    myRecyclerViewAdapter?.notifyItemChanged(i)
+                    myViewAdapter?.notifyItemChanged(i)
                 }
             }
         }
@@ -402,15 +402,19 @@ open class SearchYTFragment : ItemsBaseFragment(), RecyclerItemListener {
     }
     // end of overriding the methods of ItemsBaseFragment
 
+    open fun getMyViewAdapter() {
+        myViewAdapter = U2bRecyclerAdapter(this,
+            U2bSingleton.videos, textFontSize)
+    }
+
     private fun initRecyclerAdapter() {
         LogUtil.d(TAG, "initRecyclerAdapter")
         val size = U2bSingleton.videos.size
         LogUtil.d(TAG, "initRecyclerAdapter.size = $size")
         activity?.let {
-            myRecyclerViewAdapter = U2bRecyclerAdapter(this,
-                U2bSingleton.videos, textFontSize)
+            getMyViewAdapter()
             searchRecyclerView?.itemAnimator = null
-            searchRecyclerView?.adapter = myRecyclerViewAdapter
+            searchRecyclerView?.adapter = myViewAdapter
             searchRecyclerView?.layoutManager = MyLayoutManager(context, gridSpanCount())
             updateRecyclerView()
         }

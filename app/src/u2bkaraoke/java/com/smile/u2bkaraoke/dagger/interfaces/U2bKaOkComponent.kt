@@ -16,6 +16,7 @@ import dagger.BindsInstance
 import dagger.Component
 import javax.inject.Named
 import javax.inject.Singleton
+import java.util.ArrayList
 
 @Singleton
 @Component(modules = [PrimitiveModule::class,

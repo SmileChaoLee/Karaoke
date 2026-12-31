@@ -1,9 +1,18 @@
 package com.smile.u2bkktool.fragments
 
+import android.app.Dialog
+import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
+import android.view.Gravity
 import android.view.View
+import android.view.ViewGroup
+import android.widget.Button
+import android.widget.LinearLayout
 import android.widget.Toast
+import androidx.core.graphics.drawable.toDrawable
+import androidx.core.view.isNotEmpty
+import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import com.smile.karaoke.R
 import com.smile.karaoke.models.SongInfo
@@ -12,6 +21,7 @@ import com.smile.smilelibraries.utilities.ScreenUtil
 import com.smile.u2bkaraoke.model.Song
 import com.smile.u2bkaraoke.u2bkaok_constants.U2bKKConstants
 import com.smile.karaoke.utilities.FragmentUtil
+import com.smile.u2bkktool.adapters.SearchToolAdapter
 import com.smile.u2bkktool.utilities.U2bKkToUtil
 import com.smile.u2bplayer.fragments.SearchYTFragment
 import com.smile.u2bplayer.models.U2bSingleton
@@ -38,8 +48,14 @@ class SearchToolFragment : SearchYTFragment() {
         }
     }
 
+    override fun getMyViewAdapter() {
+        myViewAdapter = SearchToolAdapter(this,
+            U2bSingleton.videos, textFontSize)
+    }
+
     override fun onItemClick(v: View?, position: Int) {
         LogUtil.d(TAG, "onItemClick.position = $position")
+        /*
         if (position < 0) return
         val act = activity ?: return
         val songDesc = U2bSingleton.videos[position]
@@ -63,10 +79,67 @@ class SearchToolFragment : SearchYTFragment() {
             }
             myRecyclerViewAdapter?.myNotifyItemChanged(position)
         }
+        */
     }
 
-    override fun addToFavoriteDatabase() {
-        val logStr = "addToFavoriteDatabase"
+    override fun onItemLongClick(v: View?, position: Int): Boolean {
+        val act = activity ?: return false
+        if (position !in U2bSingleton.videos.indices) return false
+        val songDesc = U2bSingleton.videos[position]
+        selectedSongs.clear()
+        selectedSongs.add(songDesc.song)
+
+        val dialog = Dialog(act)
+        val buttonPadding = (16 * resources.displayMetrics.density).toInt()
+        val buttonSpacing = (8 * resources.displayMetrics.density).toInt()
+        val buttons = LinearLayout(act).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER
+            setPadding(buttonSpacing, buttonSpacing, buttonSpacing, buttonSpacing)
+            setBackgroundColor(Color.WHITE)
+        }
+
+        fun addActionButton(label: Int, action: () -> Unit) {
+            val button = Button(act).apply {
+                text = getString(label)
+                setTextColor(Color.BLACK)
+                textSize = 20f
+                minWidth = 0
+                minHeight = 0
+                setPadding(buttonPadding, buttonSpacing, buttonPadding, buttonSpacing)
+                setOnClickListener {
+                    dialog.dismiss()
+                    action()
+                }
+            }
+            val params = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            )
+            if (buttons.isNotEmpty()) params.marginStart = buttonSpacing
+            buttons.addView(button, params)
+        }
+        addActionButton(R.string.playString) {
+            playSongs?.playSongList(selectedSongs, true)
+        }
+        addActionButton(R.string.saveString) {
+            saveYTInfoToBackend()
+        }
+
+        dialog.setContentView(buttons)
+        dialog.show()
+        dialog.window?.apply {
+            setBackgroundDrawable(Color.WHITE.toDrawable())
+            setLayout(
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            )
+        }
+        return true
+    }
+
+    private fun saveYTInfoToBackend() {
+        val logStr = "saveYTInfoToBackend"
         LogUtil.d(TAG, logStr)
         val act = activity ?: return
         // update the song database on the cloud
@@ -97,6 +170,14 @@ class SearchToolFragment : SearchYTFragment() {
 
     override fun setClickListeners() {
         super.setClickListeners()
+        selectAllButton?.isVisible = false
+        selectAllButton?.isEnabled = false
+        unselectButton?.isVisible = false
+        unselectButton?.isEnabled = false
+        playSelectedButton?.isVisible = false
+        playSelectedButton?.isEnabled = false
+        addToFavoriteButton?.isVisible = false
+        addToFavoriteButton?.isEnabled = false
         exitImageButton?.setOnClickListener {
             LogUtil.d(TAG, "setClickListeners.setFragmentResult.SEARCH_YT_TO_SONG")
             parentFragmentManager.setFragmentResult(
