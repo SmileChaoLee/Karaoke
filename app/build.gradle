@@ -118,14 +118,14 @@ android {
         }
         register("u2bkaraoke") {
             dimension = "karaoke"
-            versionCode 122
-            versionName "1.22"
+            versionCode 123
+            versionName "1.23"
             applicationId = "com.smile.u2bkaraoke"
         }
         register("u2bkaraoke2") {
             dimension = "karaoke"
-            versionCode 122
-            versionName "1.22"
+            versionCode 123
+            versionName "1.23"
             applicationId = "com.smile.u2bkaraoke"
         }
         register("u2bkktool") {
